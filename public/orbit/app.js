@@ -1,6 +1,7 @@
 import { instrument, comet } from './instrument.js'
 import { stops, navigatorFor, ease, palette } from './journey.js'
-import { portfolio, work } from './portfolio.js'
+import { portfolio } from './portfolio.js'
+import { work } from './projects.js'
 import { createSpace, posters } from './space.js'
 import { random } from './materials.js'
 const $ = (q) => document.querySelector(q)
@@ -116,23 +117,8 @@ let last = performance.now(),
   velocity = 0,
   keyboard = false,
   previousStill = null
-const descriptions = [
-  'A live chat widget for BMW customers around the world, and the tools behind it for the teams who run it.',
-  'Give Uncle AI a topic and see if he can make you laugh. A first experiment with ChatGPT, built with friends in 2022.',
-  'A Christmas greeting you can play. I built this little browser game with the creative team at Emotion.',
-  'An independent designer and I built this Dutch construction company’s website in Drupal in 2017.',
-  'I built and maintained an international flooring shop in WooCommerce, from the storefront to its marketing automation.',
-  'I built a way for AI agents to ask people for help. The service is offline, but you can still explore how it worked.',
-]
-const titles = [
-  '',
-  'BMW Group',
-  'AI Is a Joke',
-  'Centraal<span> </span><br>Beheer',
-  'Bouwmij<span> </span><br>Janssen',
-  'Vivafloors',
-  'HeySummon',
-]
+$('#total').textContent = String(stops.length).padStart(2, '0')
+$('.scale').style.setProperty('--count', stops.length)
 const home = $('#home'),
   destination = $('#destination')
 $('#badge').append($('.spark').cloneNode(true))
@@ -145,12 +131,14 @@ function present(i) {
   home.hidden = i !== 0
   destination.hidden = i === 0
   if (i) {
-    const [, type, , url, action] = work[i - 1]
+    const { id, title, type, intro, href, action } = work[i - 1]
     $('#kind').textContent = type
-    $('#projectTitle').innerHTML = titles[i]
-    $('#description').textContent = descriptions[i - 1]
-    $('#visit').href = url
-    $('#visit').setAttribute('aria-label', action + ' · ' + stops[i][0])
+    $('#projectTitle').textContent = title
+    $('#description').textContent = intro
+    $('#story').href = '#work/' + id
+    $('#story').setAttribute('aria-label', 'Project story · ' + title)
+    $('#visit').href = href
+    $('#visit').setAttribute('aria-label', action + ' · ' + title)
     $('#visit span').textContent = action
   }
   $('#number').textContent = String(i + 1).padStart(2, '0')

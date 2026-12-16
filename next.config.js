@@ -62,6 +62,15 @@ module.exports = nextTranslate(
     },
     // Keep / on the interactive homepage even for Dutch browsers. /nl stays localized.
     i18n: { localeDetection: false },
+    async redirects() {
+      return [
+        {
+          source: '/blog/from-bmw-engineer-to-platform-builder',
+          destination: '/blog',
+          permanent: false,
+        },
+      ]
+    },
     async rewrites() {
       return {
         beforeFiles: [{ source: '/en', destination: '/orbit/index.html', locale: false }],

@@ -50,26 +50,60 @@ test.describe('Navigation', () => {
   test('work shows images and links to the project archive', async ({ page }) => {
     await page.goto('/')
     await page.getByRole('link', { name: 'Work' }).click()
-    await expect(page.locator('details img')).toHaveCount(6)
+    await expect(page.locator('details img')).toHaveCount(5)
     await page.getByRole('link', { name: 'All projects' }).click()
     await expect(page).toHaveURL(/\/projects$/)
   })
 
-  test('HeySummon is last and links to the article', async ({ page }) => {
+  test('five projects lead back to the planet, each with a matching story', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/')
+    await expect(page.locator('#total')).toHaveText('06')
+    for (const title of [
+      'BMW Group',
+      'AI Is a Joke',
+      'Centraal Beheer',
+      'Bouwmij Janssen',
+      'Vivafloors',
+    ]) {
+      await page.locator('#next').click()
+      await expect(page.locator('#projectTitle')).toHaveText(title)
+      await page.locator('#story').click()
+      await expect(page.locator('.story-label')).toContainText(title)
+      await expect(page.locator('.story-copy p')).toHaveCount(2)
+      await expect(page.locator('.story figure img')).toBeVisible()
+      await expect(page.locator('.story figcaption')).not.toBeEmpty()
+      await page.keyboard.press('Escape')
+      await expect(page.locator('#projectTitle')).toHaveText(title)
+      await expect(page.locator('#reader')).toBeHidden()
+    }
+    await page.locator('#next').click()
+    await expect(page.locator('#home')).toBeVisible()
+    await page.locator('#prev').click()
+    await expect(page.locator('#projectTitle')).toHaveText('Vivafloors')
+  })
+
+  test('a story can be shared and reopens its own scene', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/#work')
     const project = page.locator('details').last()
-    await expect(project.locator('summary')).toContainText('HeySummon')
     await project.locator('summary').click()
-    const article = '/blog/from-bmw-engineer-to-platform-builder'
-    await expect(project.getByRole('link')).toHaveAttribute('href', article)
-    await project.getByRole('button', { name: 'Fly to project' }).click()
-    await expect(page.locator('#projectTitle')).toHaveText('HeySummon')
-    await expect(page.locator('#visit')).toHaveAttribute('href', article)
-    await page.goto(article)
-    await expect(
-      page.getByText('HeySummon is now offline.', { exact: false }).first()
-    ).toBeVisible()
+    await project.getByRole('link', { name: /Project story/ }).click()
+    await expect(page).toHaveURL(/#work\/vivafloors$/)
+    await page.reload()
+    await expect(page.locator('.story-copy')).toContainText('WooCommerce')
+    await page.getByRole('link', { name: 'Return to scene' }).click()
+    await expect(page.locator('#projectTitle')).toHaveText('Vivafloors')
+  })
+
+  test('archived article links lead to the corresponding blog index', async ({ page }) => {
+    for (const locale of ['', '/nl']) {
+      await page.goto(locale + '/blog/from-bmw-engineer-to-platform-builder')
+      await expect(page).toHaveURL(locale + '/blog')
+      await expect(page.locator('main')).not.toContainText('HeySummon')
+      await page.goto(locale + '/projects')
+      await expect(page.locator('main')).not.toContainText('HeySummon')
+    }
   })
 
   test('can navigate to the contact panel', async ({ page }) => {

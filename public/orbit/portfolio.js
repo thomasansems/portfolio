@@ -1,105 +1,51 @@
+import { work } from './projects.js'
+
 const email = 'me@thomasansems.nl'
 const social = `<a href="https://github.com/thomasansems" target="_blank" rel="noopener">GitHub</a>
 <a href="https://www.linkedin.com/in/thomas-ansems-16214319/" target="_blank" rel="noopener">LinkedIn</a>`
-export const work = [
-  [
-    'BMW Group',
-    'Live chat',
-    'I developed the customer chat widget and the internal tool for managing it. I also worked on accessibility across devices, so more people could use the same service.',
-    'https://www.bmw.co.uk',
-    'BMW UK',
-    '/static/images/bmw-website-live-chat.jpg',
-  ],
-  [
-    'AI Is a Joke',
-    'Generative AI',
-    'In December 2022 a few friends and I gave ChatGPT its first gig as a stand-up comedian. Give Uncle AI a topic and see if you get a laugh.',
-    'https://www.aiisajoke.com',
-    'Try a joke',
-    '/static/images/aiisajoke.jpg',
-  ],
-  [
-    'Centraal Beheer',
-    'Interactive experience',
-    'I worked with the creative team at Emotion on a digital Christmas experience. We used PixiJS to turn a holiday greeting into a little browser game.',
-    'https://www.youtube.com/watch?v=0_qohgK7e6A',
-    'Watch the film',
-    '/static/images/kersthuis-centraalbeheer.jpg',
-  ],
-  [
-    'Bouwmij Janssen',
-    'Web development',
-    'I worked with an independent designer to build this construction company’s website in Drupal in 2017.',
-    'https://www.bouwmij-janssen.nl/',
-    'Bouwmij Janssen',
-    '/static/images/corporate-website-bouwmijjanssen.jpg',
-  ],
-  [
-    'Vivafloors',
-    'E-commerce',
-    'I built and maintained the international WooCommerce store and worked on its marketing automation.',
-    'https://www.vivafloors.nl',
-    'Visit Vivafloors',
-    '/static/images/woocommerce-vivafloors.jpg',
-  ],
-  [
-    'HeySummon',
-    'AI infrastructure',
-    'I built HeySummon so AI agents could ask human experts for help and pick up where they left off. The service is now offline.',
-    '/blog/from-bmw-engineer-to-platform-builder',
-    'Read the story',
-    '/static/images/heysummon.jpg',
-  ],
-]
 const experiments = [
-  [
-    'In orbit',
-    'Three.js · GLSL',
-    'Spin a planet built from characters. Hold it to slice through the cloud bands and scatter its rings.',
-    0,
-    'Play',
-    '/orbit/posters/0.webp',
-  ],
-  [
-    'Tangled light',
-    'Three.js · GLSL',
-    'Threads of light trace a trefoil knot. Pull it apart and watch each thread find its way back.',
-    6,
-    'Play',
-    '/orbit/posters/12.webp',
-  ],
-  [
-    'ASCII Banana',
-    'Three.js · ASCII',
-    'My 2023 experiment, back in zero gravity. Hold the banana to cut it into slices.',
-    2,
-    'Play',
-    '/static/images/ascii-banana.png',
-  ],
-  [
-    'He never stopped dancing',
-    '2025',
-    'An experiment with movement, shaders and a dancer on a loop.',
-    'https://dd-dancemoves.vercel.app/',
-    'Open experiment',
-    '/static/images/dancemoves-2025.png',
-  ],
-  [
-    'It’s not what you think',
-    '2024',
-    'A retro composition in primary shapes. Move the pointer and see what the flat planes are hiding.',
-    'https://experment-retro-sphere-etc.vercel.app/',
-    'Open experiment',
-    '/static/images/retro-artpiece.png',
-  ],
-  [
-    'Forgot the disco ball?',
-    '2022',
-    'A pocket-sized disco ball made with Three.js.',
-    'https://d-dance-discoball.vercel.app/',
-    'Open experiment',
-    '/static/images/discoball.jpg',
-  ],
+  {
+    title: 'In orbit',
+    type: 'Three.js · GLSL',
+    intro:
+      'Spin a planet built from characters. Hold it to slice through the cloud bands and scatter its rings.',
+    scene: 0,
+    action: 'Play',
+    image: '/orbit/posters/0.webp',
+  },
+  {
+    title: 'ASCII Banana',
+    type: 'Three.js · ASCII',
+    intro: 'My 2023 experiment, back in zero gravity. Hold the banana to cut it into slices.',
+    scene: 2,
+    action: 'Play',
+    image: '/static/images/ascii-banana.png',
+  },
+  {
+    title: 'He never stopped dancing',
+    type: '2025',
+    intro: 'An experiment with movement, shaders and a dancer on a loop.',
+    href: 'https://dd-dancemoves.vercel.app/',
+    action: 'Open experiment',
+    image: '/static/images/dancemoves-2025.png',
+  },
+  {
+    title: 'It’s not what you think',
+    type: '2024',
+    intro:
+      'A retro composition in primary shapes. Move the pointer and see what the flat planes are hiding.',
+    href: 'https://experment-retro-sphere-etc.vercel.app/',
+    action: 'Open experiment',
+    image: '/static/images/retro-artpiece.png',
+  },
+  {
+    title: 'Forgot the disco ball?',
+    type: '2022',
+    intro: 'A pocket-sized disco ball made with Three.js.',
+    href: 'https://d-dance-discoball.vercel.app/',
+    action: 'Open experiment',
+    image: '/static/images/discoball.jpg',
+  },
 ]
 const writing = [
   ['Why I built an n8n skill for OpenClaw', 'Mar 2026', 'why-i-built-an-n8n-skill-for-openclaw'],
@@ -110,23 +56,49 @@ const writing = [
   ],
   ['How a personal AI assistant changed my daily life', 'Jan 2026', 'octo-personal-ai-assistant'],
 ]
+function projectStory(project) {
+  const { title, type, headline, image, alt, story, tools, href, action } = project
+  return `<article class="story">
+    <div class="story-label"><a href="#work">← Work</a><span>${title}</span></div>
+    <h2>${headline}</h2>
+    <div class="story-layout">
+      <figure>
+        <img src="${image}" alt="${alt}" width="620" height="360">
+        <figcaption>${tools}</figcaption>
+      </figure>
+      <div class="story-copy">
+        <h3>${type}</h3>
+        ${story.map((paragraph) => `<p>${paragraph}</p>`).join('')}
+        <div class="links">
+          <a target="_blank" rel="noopener" href="${href}">${action} ↗</a>
+          <a href="#home">Return to scene</a>
+        </div>
+      </div>
+    </div>
+  </article>`
+}
+
 const list = (rows) =>
   rows
-    .map(
-      ([title, type, text, href, action, image], i) => `
+    .map(({ title, type, intro, image, id, action, href, scene }, i) => {
+      return `
   <details class="row" name="project">
     <summary><img src="${image}" alt="" loading="lazy" decoding="async" width="104" height="62"><span class="title">${title}</span><span class="meta">${type}</span><span class="plus" aria-hidden="true"></span></summary>
-    <article><p>${text}</p>
+    <article><p>${intro}</p>
       <div class="links">${
-        rows === work ? `<button data-scene="${i + 1}">Fly to project</button>` : ''
+        id
+          ? `<a href="#work/${id}">Project story →</a><button data-scene="${
+              i + 1
+            }">Fly to project</button>`
+          : ''
       }${
-        typeof href === 'number'
-          ? `<button data-scene="${href}">${action} ${title}</button>`
+        scene !== undefined
+          ? `<button data-scene="${scene}">${action} ${title}</button>`
           : `<a href="${href}" target="_blank" rel="noopener">${action}</a>`
       }</div>
     </article>
   </details>`
-    )
+    })
     .join('')
 const pages = {
   work: `<h2>Selected work</h2>${list(
@@ -166,8 +138,16 @@ export function portfolio({ setPage, select }) {
   }
   function show() {
     const key = location.hash.slice(1)
-    const page = Object.hasOwn(pages, key) ? key : ''
+    const index = work.findIndex((project) => key === 'work/' + project.id)
+    const project = work[index]
+    const page = project ? 'work' : Object.hasOwn(pages, key) ? key : ''
     const open = !!page
+    const returning = reader.classList.contains('show-story') && !open
+    reader.classList.toggle('show-story', !!project)
+    if (project) {
+      reader.style.setProperty('--story-accent', project.accent)
+      select(index + 1)
+    }
     reader.hidden = !open
     mobile(false)
     body.classList.toggle('reading', open)
@@ -176,10 +156,14 @@ export function portfolio({ setPage, select }) {
       if (a.hash === '#' + page) a.setAttribute('aria-current', 'page')
       else a.removeAttribute('aria-current')
     }
+    const title = project ? project.title : page.charAt(0).toUpperCase() + page.slice(1)
     document.title = open
-      ? page[0].toUpperCase() + page.slice(1) + ' — Thomas Ansems'
+      ? title + ' — Thomas Ansems'
       : 'Thomas Ansems — Creative Developer & AI Engineer'
-    content.innerHTML = pages[page] || ''
+    content.innerHTML = project ? projectStory(project) : pages[page] || ''
+    if (returning) {
+      requestAnimationFrame(() => document.querySelector('#story').focus({ preventScroll: true }))
+    }
     if (open) {
       reader.scrollTop = 0
       content.style.animation = 'none'

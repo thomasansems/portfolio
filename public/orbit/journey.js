@@ -1,3 +1,5 @@
+import { work } from './projects.js'
+
 // One gesture chooses one destination. The same rail can be traversed in either direction.
 export const clamp = (v, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v))
 export function ease(a, b, x) {
@@ -7,15 +9,10 @@ export function ease(a, b, x) {
 export const mix = (a, b, u) => a + (b - a) * u
 export const focus = 8.5,
   span = 22
-export const palette = ['#ff5724', '#549bff', '#ffcd37', '#70dbe6', '#ff7640', '#e4a66c', '#ff6834']
+export const palette = ['#ff5724', ...work.map((project) => project.accent)]
 export const stops = [
   ['Orbit', 'split', 'An interactive ASCII planet with rings of orange stardust'],
-  ['BMW Group', 'expand', 'A floating blue and silver turbine with counter-rotating blades'],
-  ['AI Is a Joke', 'slice', 'A spinning banana drawn with golden ASCII characters'],
-  ['Centraal Beheer', 'snow', 'A lit cabin and pine trees inside a miniature snow globe'],
-  ['Bouwmij Janssen', 'lift', 'An architectural model that opens floor by floor'],
-  ['Vivafloors', 'ripple', 'A wave of interlocking wood slats'],
-  ['HeySummon', 'unravel', 'A knot of light woven from thousands of signal paths'],
+  ...work.map(({ title, gesture, sculpture }) => [title, gesture, sculpture]),
 ]
 
 // Quintic motion has zero speed and acceleration at both ends.

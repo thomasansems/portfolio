@@ -1,6 +1,6 @@
 import * as T from './lib/three.js'
 import { random } from './materials.js'
-import { weave, banana } from './objects.js'
+import { banana } from './objects.js'
 
 // Flat faces share a material but retain their own pivots and expansion vectors.
 class Forms {
@@ -543,16 +543,8 @@ function winter(uniforms) {
 }
 
 export function sculpture(index, uniforms) {
-  const create = [null, rotor, banana, winter, architecture, timber, weave][index]
+  const create = [null, rotor, banana, winter, architecture, timber][index]
   const mesh = create(uniforms)
-  if (create === weave)
-    mesh.update = ({ time, x, y, spin, tilt }) => {
-      mesh.rotation.set(
-        0.38 + tilt + 0.55 * Math.sin(time * 0.49) + y * 0.48,
-        x * 0.5 + spin * 5 + time * 0.22,
-        0.08 * time
-      )
-    }
   if (create === banana)
     mesh.update = ({ time, x, y, spin, tilt }) => {
       mesh.rotation.set(
