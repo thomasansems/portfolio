@@ -72,13 +72,6 @@ jobs:
       - name: Build application
         run: npm run build
 
-      - name: Upload build artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: build-output
-          path: .next
-          retention-days: 1
-
   e2e-tests:
     name: E2E Tests
     # Playwright 1.57 ships Chromium dependencies for Ubuntu 24.04.
@@ -100,14 +93,11 @@ jobs:
       - name: Install Playwright Browsers
         run: npx playwright install chromium --with-deps
 
-      - name: Download build artifacts
-        uses: actions/download-artifact@v4
-        with:
-          name: build-output
-          path: .next
-
+      # Playwright starts its own Next.js server from this checkout.
       - name: Run Playwright tests
-        run: npm run test:e2e
+        run: npm run test:e2e -- --reporter=github,html
+        env:
+          PLAYWRIGHT_HTML_OPEN: never
 
       - name: Upload Playwright report
         uses: actions/upload-artifact@v4
