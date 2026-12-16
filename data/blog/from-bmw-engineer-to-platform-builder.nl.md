@@ -6,6 +6,8 @@ draft: false
 summary: 'Waarom ik HeySummon ben gaan bouwen — een open-source platform dat mensen in de AI loop houdt. De technische uitdagingen, de stack en waarom vertrouwen belangrijk is.'
 ---
 
+> HeySummon is inmiddels offline. Dit artikel beschrijft het project zoals het in februari 2026 was.
+
 ## De Reis
 
 Sinds 2012 bouw ik webapplicaties. Van kleine startups tot enterprise-grade systemen bij BMW Group — ik heb het volledige spectrum gezien van wat nodig is om software te shippen die werkt op schaal.
@@ -48,5 +50,3 @@ HeySummon is momenteel in ontwikkeling. Het platform werkt end-to-end — reques
 Ik documenteer de reis hier. Toekomstige posts gaan over de technische architectuur, het content safety model en lessen van het bouwen van een platform naast een fulltime baan.
 
 Als je geïnteresseerd bent in de kruising van AI en menselijke expertise, volg mee.
-
-→ [heysummon.ai](https://www.heysummon.ai)

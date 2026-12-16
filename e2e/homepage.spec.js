@@ -16,68 +16,76 @@ test.describe('Homepage', () => {
     await expect(nav).toHaveCount(1)
   })
 
-  test('has footer with copyright', async ({ page }) => {
+  test('footer lets visitors fly to BMW and back', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/')
-
     const footer = page.locator('footer')
     await expect(footer).toBeVisible()
-
-    // Check current year is in footer
-    const currentYear = new Date().getFullYear().toString()
-    await expect(footer).toContainText(currentYear)
+    await footer.getByRole('button', { name: 'Next scene' }).click()
+    await expect(page.locator('#projectTitle')).toHaveText('BMW Group')
+    await footer.getByRole('button', { name: 'Previous scene' }).click()
+    await expect(page.locator('#home')).toBeVisible()
   })
 
-  test('theme toggle works', async ({ page }) => {
+  test('sound starts muted and can be toggled', async ({ page }) => {
     await page.goto('/')
+    const sound = page.getByRole('button', { name: 'Sound' })
+    await expect(sound).toHaveAttribute('aria-pressed', 'false')
+    await sound.click()
+    await expect(sound).toHaveAttribute('aria-pressed', 'true')
+    await sound.click()
+    await expect(sound).toHaveAttribute('aria-pressed', 'false')
+  })
 
-    // Find theme toggle button
-    const themeButton = page.locator('button[aria-label*="theme"]').first()
-
-    if (await themeButton.isVisible()) {
-      await themeButton.click()
-
-      // Check that html element has class change or attribute change
-      const html = page.locator('html')
-      const classAttr = await html.getAttribute('class')
-      expect(classAttr).toBeTruthy()
-    }
+  test('the original localized footer and theme switch still work', async ({ page }) => {
+    await page.goto('/nl')
+    await expect(page.locator('footer')).toContainText(String(new Date().getFullYear()))
+    const themeButton = page.getByRole('button', { name: 'Toggle Dark Mode' })
+    await themeButton.click()
+    await expect(page.locator('html')).toHaveAttribute('class', /dark|light/)
   })
 })
 
 test.describe('Navigation', () => {
-  test('can navigate to projects page', async ({ page }) => {
+  test('work shows images and links to the project archive', async ({ page }) => {
     await page.goto('/')
-
-    // Click on projects link
-    const projectsLink = page.getByRole('link', { name: /project/i }).first()
-    await projectsLink.click()
-
-    // Should navigate to projects page
-    await expect(page).toHaveURL(/projects/)
+    await page.getByRole('link', { name: 'Work' }).click()
+    await expect(page.locator('details img')).toHaveCount(6)
+    await page.getByRole('link', { name: 'All projects' }).click()
+    await expect(page).toHaveURL(/\/projects$/)
   })
 
-  test('can navigate to contact page', async ({ page }) => {
-    await page.goto('/')
-
-    // Click on contact link if exists
-    const contactLink = page.getByRole('link', { name: /contact/i }).first()
-
-    if (await contactLink.isVisible()) {
-      await contactLink.click()
-      await expect(page).toHaveURL(/contact/)
-    }
+  test('HeySummon is last and links to the article', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/#work')
+    const project = page.locator('details').last()
+    await expect(project.locator('summary')).toContainText('HeySummon')
+    await project.locator('summary').click()
+    const article = '/blog/from-bmw-engineer-to-platform-builder'
+    await expect(project.getByRole('link')).toHaveAttribute('href', article)
+    await project.getByRole('button', { name: 'Fly to project' }).click()
+    await expect(page.locator('#projectTitle')).toHaveText('HeySummon')
+    await expect(page.locator('#visit')).toHaveAttribute('href', article)
+    await page.goto(article)
+    await expect(
+      page.getByText('HeySummon is now offline.', { exact: false }).first()
+    ).toBeVisible()
   })
 
-  test('can navigate to resume page', async ({ page }) => {
+  test('can navigate to the contact panel', async ({ page }) => {
     await page.goto('/')
+    await page.getByRole('link', { name: 'Contact' }).click()
+    await expect(page).toHaveURL(/#contact$/)
+    await expect(page.locator('#content .email')).toHaveAttribute(
+      'href',
+      'mailto:me@thomasansems.nl'
+    )
+  })
 
-    // Click on resume/cv link if exists
-    const resumeLink = page.getByRole('link', { name: /resume|cv/i }).first()
-
-    if (await resumeLink.isVisible()) {
-      await resumeLink.click()
-      await expect(page).toHaveURL(/resume/)
-    }
+  test('the Dutch language selector can return to the English scene', async ({ page }) => {
+    await page.goto('/nl')
+    await page.locator('header select').selectOption('en')
+    await expect(page.locator('#stage')).toBeVisible()
   })
 
   test('logo/title links back to homepage', async ({ page }) => {
@@ -88,6 +96,7 @@ test.describe('Navigation', () => {
     await homeLink.click()
 
     await expect(page).toHaveURL('/')
+    await expect(page.locator('#stage')).toBeVisible()
   })
 })
 

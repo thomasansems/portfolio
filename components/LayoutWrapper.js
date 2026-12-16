@@ -21,6 +21,10 @@ const LayoutWrapper = ({ children }) => {
 
   const changeLanguage = (e) => {
     const locale = e.target.value
+    if (router.pathname === '/' && locale === defaultLocale) {
+      window.location.assign('/')
+      return
+    }
     router.push(router.asPath, router.asPath, { locale })
   }
 

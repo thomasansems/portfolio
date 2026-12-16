@@ -6,6 +6,8 @@ draft: false
 summary: 'Why I started building HeySummon — an open-source platform that keeps humans in the AI loop. The technical challenges, the stack, and why trust matters.'
 ---
 
+> HeySummon is now offline. This post describes the project as it was in February 2026.
+
 ## The Journey
 
 Since 2012, I've been building web applications. From small startups to enterprise-grade systems at BMW Group, I've seen the full spectrum of what it takes to ship software that works at scale.
@@ -48,5 +50,3 @@ HeySummon is currently in development. The platform works end-to-end — request
 I'm documenting the journey here. Future posts will cover the technical architecture, the content safety model, and lessons from building a platform while working full-time.
 
 If you're interested in the intersection of AI and human expertise, follow along.
-
-→ [heysummon.ai](https://www.heysummon.ai)
