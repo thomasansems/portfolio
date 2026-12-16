@@ -24,7 +24,7 @@ describe('Mailchimp API Route', () => {
 
     // Import after mocks are set up
     mailchimp = (await import('@mailchimp/mailchimp_marketing')).default
-    const module = await import('../mailchimp')
+    const module = await import('../pages/api/mailchimp')
     handler = module.default
   })
 

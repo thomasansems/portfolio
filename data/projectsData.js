@@ -10,11 +10,11 @@ const projectsData = {
     },
     {
       title: 'AI Is a Joke',
-      tags: ['ChatGPT', 'Midjourney', 'Next.js', 'Node.js'],
-      description: `In December 2022, a few friends and I gave ChatGPT a stage name and a job. Type a topic into a single field and Uncle AI tries to make you laugh. We built the site in Next.js and Node.js and used Midjourney for the artwork.`,
+      tags: ['AI', 'Video'],
+      description: `We turned our first joke generator into a studio for images and video. You can even turn family photos and a shared memory into a narrated Christmas movie.`,
       imgSrc: '/static/images/aiisajoke.jpg',
-      href: 'https://www.aiisajoke.com',
-      moreInfoText: 'Try a joke',
+      href: 'https://aiisajoke.com/',
+      moreInfoText: 'Open studio',
     },
     {
       title: 'DeDance',
@@ -68,11 +68,11 @@ const projectsData = {
     },
     {
       title: 'AI Is a Joke',
-      tags: ['ChatGPT', 'Midjourney', 'Next.js', 'Node.js'],
-      description: `In december 2022 wilden een paar vrienden en ik weten of ChatGPT ook grappen kon maken. Je typt een onderwerp in en Uncle AI doet een poging. We bouwden de site met Next.js en Node.js en maakten het beeld met Midjourney.`,
+      tags: ['AI', 'Video'],
+      description: `Onze eerste grappengenerator groeide uit tot een studio voor beeld en video. Je kunt zelfs van familiefoto’s en een gedeelde herinnering een kerstfilm met muziek en een vertelstem maken.`,
       imgSrc: '/static/images/aiisajoke.jpg',
-      href: 'https://www.aiisajoke.com',
-      moreInfoText: 'Probeer een grap',
+      href: 'https://aiisajoke.com/',
+      moreInfoText: 'Open de studio',
     },
     {
       title: 'DeDance',

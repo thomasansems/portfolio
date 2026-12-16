@@ -2,7 +2,7 @@ const experimentsData = {
   en: {
     2022: [
       {
-        title: 'If you forgot to bring an discoball',
+        title: 'Forgot the disco ball?',
         tools: ['Three.js', '3d model'],
         imgSrc: '/static/images/discoball.jpg',
         link: 'https://d-dance-discoball.vercel.app/',
@@ -10,7 +10,8 @@ const experimentsData = {
     ],
     2023: [
       {
-        title: 'ASCII BANANA',
+        title: 'ASCII Banana',
+        scene: 2,
         tools: ['Three.js', 'R3F', 'Ascii shader', '3d model'],
         imgSrc: '/static/images/ascii-banana.png',
         link: 'https://codesandbox.io/s/ascii-banana-fnhvk7?file=/src/App.js',
@@ -18,7 +19,7 @@ const experimentsData = {
     ],
     2024: [
       {
-        title: 'Its not what you think',
+        title: 'It’s not what you think',
         tools: ['Three.js', 'Typescript', 'Art'],
         imgSrc: '/static/images/retro-artpiece.png',
         link: 'https://experment-retro-sphere-etc.vercel.app/',
@@ -34,17 +35,16 @@ const experimentsData = {
     ],
     2026: [
       {
-        title: 'This year is an experiment itself',
-        tools: ['Life'],
-        imgSrc: '',
-        link: '#',
+        title: 'In orbit',
+        scene: 0,
+        imgSrc: '/orbit/posters/0.webp',
       },
     ],
   },
   nl: {
     2022: [
       {
-        title: 'Feestje maar discoball vergeten?',
+        title: 'Discobal vergeten?',
         tools: ['Three.js', '3d model'],
         imgSrc: '/static/images/discoball.jpg',
         link: 'https://d-dance-discoball.vercel.app/',
@@ -52,7 +52,8 @@ const experimentsData = {
     ],
     2023: [
       {
-        title: 'ASCII BANANA',
+        title: 'ASCII-banaan',
+        scene: 2,
         tools: ['Three.js', 'R3F', 'Ascii shader', '3d model'],
         imgSrc: '/static/images/ascii-banana.png',
         link: 'https://codesandbox.io/s/ascii-banana-fnhvk7?file=/src/App.js',
@@ -60,7 +61,7 @@ const experimentsData = {
     ],
     2024: [
       {
-        title: 'Het is niet wat het lijkt..',
+        title: 'Het is niet wat het lijkt',
         tools: ['Three.js', 'Typescript', 'Art'],
         imgSrc: '/static/images/retro-artpiece.png',
         link: 'https://experment-retro-sphere-etc.vercel.app/',
@@ -76,10 +77,9 @@ const experimentsData = {
     ],
     2026: [
       {
-        title: 'Dit jaar is zelf een experiment',
-        tools: ['Life'],
-        imgSrc: '',
-        link: '#',
+        title: 'In een baan om de aarde',
+        scene: 0,
+        imgSrc: '/orbit/posters/0.webp',
       },
     ],
   },

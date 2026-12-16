@@ -1,147 +1,61 @@
-import Link from '@/components/Link'
-import PageTitle from '@/components/PageTitle'
-import SectionContainer from '@/components/SectionContainer'
-import { BlogSEO } from '@/components/SEO'
-import Image from '@/components/Image'
-import Tag from '@/components/Tag'
-import siteMetadata from '@/data/siteMetadata'
-import Comments from '@/components/comments'
-import useTranslation from 'next-translate/useTranslation'
-import formatDate from '@/lib/utils/formatDate'
+import { topicName } from '@/data/topicNames'
+import Link from 'next/link'
 import { useRouter } from 'next/router'
+import { PageSEO } from '@/components/SEO'
+import kebabCase from '@/lib/utils/kebabCase'
+import { dateLabel } from './ListLayout'
 
-const editUrl = (fileName) => `${siteMetadata.siteRepo}/blob/master/data/blog/${fileName}`
-const discussUrl = (slug) =>
-  `https://x.com/search?q=${encodeURIComponent(`${siteMetadata.siteUrl}/blog/${slug}`)}`
-
-const postDateTemplate = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }
-
-export default function PostLayout({
-  frontMatter,
-  authorDetails,
-  availableLocales,
-  next,
-  prev,
-  children,
-}) {
-  const { t } = useTranslation()
+export default function PostLayout({ frontMatter: post, prev, next, availableLocales, children }) {
   const { locale } = useRouter()
-  const { slug, fileName, date, title, images, tags } = frontMatter
-
+  const nl = locale === 'nl'
   return (
-    <SectionContainer>
-      <BlogSEO
-        url={`${siteMetadata.siteUrl}/blog/${slug}`}
-        authorDetails={authorDetails}
+    <article className="article">
+      <PageSEO
+        title={post.title}
+        description={post.summary}
+        post={post}
+        image={post.images?.[0]}
         availableLocales={availableLocales}
-        {...frontMatter}
       />
-      <article>
-        <div className="">
-          <header className="pt-6 xl:pb-6">
-            <div className="space-y-1 text-center">
-              <dl className="space-y-10">
-                <div>
-                  <dt className="sr-only">{t('common:pub')}</dt>
-                  <dd className="text-base font-medium leading-6 text-gray-800 dark:text-gray-100">
-                    <time dateTime={date}>{formatDate(new Date(date), locale)}</time>
-                  </dd>
-                </div>
-              </dl>
-              <div>
-                <PageTitle>{title}</PageTitle>
-              </div>
-            </div>
-          </header>
-          <div
-            className="xl:grid xl:grid-cols-4 xl:gap-x-6"
-            style={{ gridTemplateRows: 'auto 1fr' }}
-          >
-            <dl className="pb-10 pt-6 xl:pt-11">
-              <dt className="sr-only">{t('common:authors')}</dt>
-              <dd>
-                <ul className="flex justify-center space-x-8 sm:space-x-12 xl:block xl:space-x-0 xl:space-y-8">
-                  {authorDetails.map((author) => (
-                    <li className="flex items-center space-x-2" key={author.name}>
-                      {author.avatar && (
-                        <Image
-                          src={author.avatar}
-                          width="38px"
-                          height="38px"
-                          alt="avatar"
-                          className="h-10 w-10 rounded-full"
-                        />
-                      )}
-                      <dl className="whitespace-nowrap text-sm font-medium leading-5">
-                        <dt className="sr-only">{t('common:name')}</dt>
-                        <dd className="text-gray-900 dark:text-gray-100">{author.name}</dd>
-                        <dt className="sr-only">Twitter</dt>
-                        <dd>
-                          {author.twitter && (
-                            <Link
-                              href={author.twitter}
-                              className="text-primary-600 hover:text-primary-600 dark:text-primary-400 dark:hover:text-primary-400"
-                            >
-                              {author.twitter.replace('https://x.com/', '@')}
-                            </Link>
-                          )}
-                        </dd>
-                      </dl>
-                    </li>
-                  ))}
-                </ul>
-              </dd>
-            </dl>
-            <div className="xl:col-span-3 xl:row-span-2 xl:pb-0">
-              {/* prettier-ignore */}
-              <div className="prose max-w-none pb-8 pt-10 prose-h1:mt-4 dark:prose-dark">
-                {children}
-              </div>
-              <div className="pb-6 pt-6 text-sm text-gray-700 dark:text-gray-300">
-                <Link href={discussUrl(slug)} rel="nofollow">
-                  {t('common:twitter')}
-                </Link>
-              </div>
-            </div>
-            <footer>
-              <div className="divide-gray-200 text-sm font-medium leading-5 dark:divide-gray-700 xl:col-start-1 xl:row-start-2 xl:divide-y">
-                {(next || prev) && (
-                  <div className="flex justify-between py-4 xl:block xl:space-y-8 xl:py-8">
-                    {prev && (
-                      <div>
-                        <h2 className="text-xs uppercase tracking-wide text-gray-800 dark:text-gray-100">
-                          {t('common:preva')}
-                        </h2>
-                        <div className="text-primary-600 hover:text-primary-600 dark:text-primary-400 dark:hover:text-primary-400">
-                          <Link href={`/blog/${prev.slug}`}>{prev.title}</Link>
-                        </div>
-                      </div>
-                    )}
-                    {next && (
-                      <div>
-                        <h2 className="text-xs uppercase tracking-wide text-gray-800 dark:text-gray-100">
-                          {t('common:nexta')}
-                        </h2>
-                        <div className="text-primary-600 hover:text-primary-600 dark:text-primary-400 dark:hover:text-primary-400">
-                          <Link href={`/blog/${next.slug}`}>{next.title}</Link>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
-              <div className="pt-4 xl:pt-8">
-                <Link
-                  href="/blog"
-                  className="text-primary-600 hover:text-primary-600 dark:text-primary-400 dark:hover:text-primary-400"
-                >
-                  &larr; {t('common:back')}
-                </Link>
-              </div>
-            </footer>
-          </div>
-        </div>
-      </article>
-    </SectionContainer>
+      <div className="article-meta">
+        <Link href="/blog">
+          <a className="back">← Blog</a>
+        </Link>
+        <time dateTime={post.date}>{dateLabel(post.date, locale)}</time>
+        <span>
+          {Math.ceil(post.readingTime.minutes)} {nl ? 'min lezen' : 'min read'}
+        </span>
+      </div>
+      <h1 className="article-title">{post.title}</h1>
+      <div className="byline">
+        <Link href="/about">
+          <a>Thomas Ansems</a>
+        </Link>
+        {post.tags?.map((tag) => (
+          <Link key={tag} href={'/tags/' + kebabCase(tag)}>
+            <a>#{topicName(tag, locale)}</a>
+          </Link>
+        ))}
+      </div>
+      <div className="prose">{children}</div>
+      <div className="related">
+        {prev && (
+          <Link href={'/blog/' + prev.slug}>
+            <a>
+              <small>← {nl ? 'Vorig artikel' : 'Previous article'}</small>
+              {prev.title}
+            </a>
+          </Link>
+        )}
+        {next && (
+          <Link href={'/blog/' + next.slug}>
+            <a>
+              <small>{nl ? 'Volgend artikel' : 'Next article'} →</small>
+              {next.title}
+            </a>
+          </Link>
+        )}
+      </div>
+    </article>
   )
 }

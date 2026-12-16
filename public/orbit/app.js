@@ -1,7 +1,5 @@
 import { instrument, comet } from './instrument.js'
-import { stops, navigatorFor, ease, palette } from './journey.js'
-import { portfolio } from './portfolio.js'
-import { work } from './projects.js'
+import { navigatorFor, ease, palette } from './journey.js'
 import { createSpace, posters } from './space.js'
 import { random } from './materials.js'
 const $ = (q) => document.querySelector(q)
@@ -16,7 +14,7 @@ const state = {
   hover: 0,
   x: 0,
   y: 0,
-  rotations: stops.map(() => 0),
+  rotations: palette.map(() => 0),
   time: 0,
   spin: 0,
   tilt: 0,
@@ -110,45 +108,26 @@ stage.addEventListener('webglcontextrestored', () => {
   resize()
 })
 resize()
-const sound = instrument($('#sound'), $('#soundText')),
+let onScene, onSound
+const sound = instrument($('#sound'), (active) => onSound?.(active)),
   cursor = comet(trail)
 let last = performance.now(),
   down = null,
   velocity = 0,
   keyboard = false,
   previousStill = null
-$('#total').textContent = String(stops.length).padStart(2, '0')
-$('.scale').style.setProperty('--count', stops.length)
 const home = $('#home'),
   destination = $('#destination')
-$('#badge').append($('.spark').cloneNode(true))
 let displayed = -1
 function present(i) {
   if (displayed === i) return
   displayed = i
   body.dataset.scene = String(i)
   body.style.setProperty('--accent', palette[i])
-  home.hidden = i !== 0
-  destination.hidden = i === 0
-  if (i) {
-    const { id, title, type, intro, href, action } = work[i - 1]
-    $('#kind').textContent = type
-    $('#projectTitle').textContent = title
-    $('#description').textContent = intro
-    $('#story').href = '#work/' + id
-    $('#story').setAttribute('aria-label', 'Project story · ' + title)
-    $('#visit').href = href
-    $('#visit').setAttribute('aria-label', action + ' · ' + title)
-    $('#visit span').textContent = action
-  }
-  $('#number').textContent = String(i + 1).padStart(2, '0')
-  $('.scale i').style.transform = 'translateX(' + i * 100 + '%)'
-  $('#worldName').textContent = stops[i][0]
-  $('#gesture').textContent = stops[i][1]
-  stage.setAttribute('aria-label', stops[i][2])
+  onScene?.(i)
 }
 function blocked() {
-  return body.classList.contains('menu-open') || target.page > 0
+  return !!document.querySelector('main.menu-open, main.reading')
 }
 const journey = navigatorFor(state, {
   reduced,
@@ -164,7 +143,7 @@ const journey = navigatorFor(state, {
   onLand(i) {
     present(i)
     body.classList.remove('flying')
-    destination.inert = blocked()
+    destination.inert = false
     state.spin = state.rotations[i]
     velocity = 0
     state.tilt = target.tilt = 0
@@ -183,13 +162,35 @@ function flightUI(f) {
   title.style.setProperty('--shown', progress)
   title.style.setProperty('--travel', (1 - progress) * (f.t < 0.5 ? -1 : 1))
   const ui = 1 - ease(0.05, 0.32, f.t) * (1 - ease(0.68, 0.97, f.t))
-  $('header').style.opacity = $('footer').style.opacity = ui
+  if (!blocked()) $('header').style.opacity = $('footer').style.opacity = ui
   stage.style.setProperty('--opening', f.center)
   sky.style.transform = 'scale(' + (1 + 0.34 * f.speed) + ') rotate(' + -f.roll * 0.4 + 'rad)'
 }
-present(0)
-$('#next').addEventListener('click', () => journey.step(1))
-$('#prev').addEventListener('click', () => journey.step(-1))
+// The persistent Next.js shell supplies the current route and translated captions.
+export function sync({ open, index, reportScene, reportSound }) {
+  onScene = reportScene
+  onSound = reportSound
+  target.page = open ? 1 : 0
+  if (open) {
+    endDrag()
+    keyboard = false
+    target.split = 0
+    $('header').style.opacity = $('footer').style.opacity = ''
+  }
+  if (displayed < 0) {
+    state.index = index ?? 0
+    state.page = target.page
+    present(state.index)
+  } else if (index != null) {
+    journey.select(index)
+  }
+}
+export function step(dir) {
+  if (!blocked()) journey.step(dir)
+}
+export function select(index) {
+  journey.select(index)
+}
 window.addEventListener('keydown', (e) => {
   if (blocked() || e.altKey || e.ctrlKey || e.metaKey) return
   if (['ArrowRight', 'ArrowDown', 'PageDown', 'ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) {
@@ -197,7 +198,7 @@ window.addEventListener('keydown', (e) => {
     journey.step(['ArrowRight', 'ArrowDown', 'PageDown'].includes(e.key) ? 1 : -1)
   }
   if (e.key === 'Home') journey.select(0, -1)
-  if (e.key === 'End') journey.select(stops.length - 1)
+  if (e.key === 'End') journey.select(palette.length - 1)
   if (e.code === 'Space' && !e.target.closest('button,a') && !journey.busy) {
     e.preventDefault()
     if (!keyboard) sound.note(state.index + 3)
@@ -210,17 +211,6 @@ window.addEventListener('keyup', (e) => {
     target.split = 0
     keyboard = false
   }
-})
-portfolio({
-  select: journey.select,
-  setPage(open) {
-    target.page = open ? 1 : 0
-    if (open) {
-      endDrag()
-      keyboard = false
-      target.split = 0
-    }
-  },
 })
 function frame(now) {
   const dt = Math.max(0.001, Math.min(0.045, (now - last) / 1e3))

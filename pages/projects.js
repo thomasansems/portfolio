@@ -1,49 +1,71 @@
-import siteMetadata from '@/data/siteMetadata'
-import projectsData from '@/data/projectsData'
-import Card from '@/components/Card'
+/* eslint-disable @next/next/no-img-element */
+import Link from 'next/link'
+import { projectsFor } from '@/data/orbit'
+import archive from '@/data/projectsData'
 import { PageSEO } from '@/components/SEO'
-import useTranslation from 'next-translate/useTranslation'
+import { sceneUrl } from '@/components/LayoutWrapper'
+import CustomLink from '@/components/Link'
 
-export async function getStaticProps({ locale, locales }) {
-  return { props: { locale, availableLocales: locales } }
+export async function getStaticProps({ locale }) {
+  return { props: { locale } }
 }
-
-export default function Projects({ locale, availableLocales }) {
-  const { t } = useTranslation()
-
+export default function Projects({ locale }) {
+  const nl = locale === 'nl'
+  const title = nl ? 'Projecten' : 'Selected work'
+  const projects = projectsFor(locale)
+  const more = archive[locale].filter((item) => !projects.some((p) => p.image === item.imgSrc))
   return (
     <>
       <PageSEO
-        title={`${t('headerNavLinks:projects')} - ${siteMetadata.author}`}
-        description={siteMetadata.description[locale]}
-        availableLocales={availableLocales}
+        title={title}
+        description={
+          nl
+            ? 'Van de livechat van BMW tot je eigen kerstfilm met AI Is a Joke. Bekijk het werk van Thomas Ansems en lees hoe de projecten tot stand kwamen.'
+            : 'From BMW live chat to a personalised film from AI Is a Joke. Explore Thomas Ansems’ projects, the ideas behind them and how they were built.'
+        }
       />
-      <div className="">
-        <div className="space-y-2 pt-6 pb-8 md:space-y-5">
-          <h1 className="text-3xl font-extrabold leading-9 tracking-tight text-gray-900 dark:text-gray-100 sm:text-4xl sm:leading-10 md:text-6xl md:leading-14">
-            {t('projects:title')}
-          </h1>
-          <p className="text-lg leading-7 text-gray-800 dark:text-gray-100">
-            {t('projects:subtitle')}
-          </p>
-        </div>
-        <div className="container py-12">
-          <div className="-m-4 flex flex-wrap">
-            {projectsData[locale]?.map((d) => (
-              <Card
-                key={d.title}
-                title={d.title}
-                description={d.description}
-                imgSrc={d.imgSrc}
-                href={d.href}
-                logoSrc={d.logoSrc}
-                tags={d.tags}
-                moreInfoText={d.moreInfoText}
-              />
-            ))}
-          </div>
-        </div>
-      </div>
+      <h1 className="display-title">{title}</h1>
+      {projects.map(({ id, title, type, image, intro, href, action }, i) => (
+        <details key={id} className="row" name="project">
+          <summary>
+            <img src={image} alt="" loading="lazy" decoding="async" width="104" height="62" />
+            <span className="title">{title}</span>
+            <span className="meta">{type}</span>
+            <span className="plus" aria-hidden="true" />
+          </summary>
+          <article>
+            <p>{intro}</p>
+            <div className="links">
+              <Link href={'/projects/' + id}>
+                <a>{nl ? 'Het verhaal' : 'Project story'} →</a>
+              </Link>
+              <Link href={sceneUrl(i + 1)} scroll={false}>
+                <a>{nl ? 'Vlieg erheen' : 'Fly to project'}</a>
+              </Link>
+              <a target="_blank" rel="noopener noreferrer" href={href}>
+                {action} ↗
+              </a>
+            </div>
+          </article>
+        </details>
+      ))}
+      <h2 className="subhead">{nl ? 'Meer werk' : 'More work'}</h2>
+      {more.map(({ title, imgSrc, tags, description, href, moreInfoText }) => (
+        <details key={title} className="row" name="archive">
+          <summary>
+            <img src={imgSrc} alt="" loading="lazy" width="104" height="62" />
+            <span className="title">{title}</span>
+            <span className="meta">{tags.slice(0, 2).join(' · ')}</span>
+            <span className="plus" aria-hidden="true" />
+          </summary>
+          <article>
+            <p>{description}</p>
+            <div className="links">
+              <CustomLink href={href}>{moreInfoText} →</CustomLink>
+            </div>
+          </article>
+        </details>
+      ))}
     </>
   )
 }

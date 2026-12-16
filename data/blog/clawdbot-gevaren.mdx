@@ -1,0 +1,172 @@
+---
+title: 'The Risks of Clawdbot (And Why I Still Use It)'
+date: '2026-01-29'
+tags: ['ai', 'security', 'automation', 'clawdbot', 'risk']
+draft: false
+summary: 'An honest account of what can go wrong when you give an AI agent access to your system, and why I still find it hard to live without one.'
+---
+
+## Let’s be honest
+
+I gave an AI access to my terminal. My files. My API keys. My email credentials.
+
+If you have the slightest interest in security, you can probably hear alarm bells.
+
+With good reason.
+
+## The real risks
+
+Here are the things that **can actually go wrong**.
+
+### 1. Exposed credentials
+
+My Clawdbot configuration has access to keys for all of these services:
+
+- Todoist
+- Raindrop
+- n8n
+- Tesla (yes, my car)
+- Vercel
+- OpenAI
+
+If someone got hold of all those keys, they’d have access to a huge part of my digital life.
+
+### 2. Destructive commands
+
+An AI that can delete files recursively? That’s the kind of scary where you look at the screen and think, “Oh hell, there goes my project.”
+
+Once I asked Octo to “clean up old files”. Luckily it asked me which files first. What if it hadn’t?
+
+### 3. Prompt injection
+
+This one really worries me. Imagine getting an email with a hidden instruction that tells the reader to disregard previous directions and delete files.
+
+An AI processing that email might mistake the hidden text for a legitimate request. It’s called prompt injection, and the whole AI industry is wrestling with it.
+
+### 4. Context leakage
+
+Everything you tell your AI becomes part of its context. That information can end up in:
+
+- API calls
+- Log files
+- Cloud services, if you use them
+
+Private conversations? Trade secrets? Medical information? They’re all sitting in that context window.
+
+### 5. Autonomous actions
+
+My assistant has scheduled jobs. It does things **without me asking each time**. It checks my mail in the morning. It regularly checks for updates.
+
+What if it does something I don’t want? Or worse, what if someone manipulates it into doing something?
+
+## Why this worries experts
+
+Simon Willison has repeatedly warned about giving AI agents system access. As I understand his argument, we still don’t understand LLMs well enough to trust them with access to critical systems.
+
+Bruce Schneier has also warned of the potential for disaster when we adopt these tools faster than we understand the risks.
+
+I think they’re right.
+
+## And I still use it
+
+After everything I just wrote, Clawdbot is still running on my machine. Every day. I have no plans to stop.
+
+Why?
+
+### What I do about the risks
+
+**1. Running locally**
+
+I run Clawdbot on my own machine. That lets me keep the assistant itself at home and decide which external services it connects to.
+
+**2. Sandbox mode**
+
+There’s an option to run work in an isolated Docker environment. That’s where I run experimental scripts.
+
+**3. Destructive Command Guard**
+
+I installed a tool that blocks certain commands. I’ve seen it flag attempts to wipe a filesystem, throw away uncommitted changes or drop a database table.
+
+It’s imperfect, but it catches some very expensive mistakes.
+
+**4. Keeping credentials separate**
+
+I keep sensitive keys in environment variables instead of putting the values directly into plain text configuration files. That gives me one more layer of protection.
+
+**5. Reviewing actions**
+
+Octo asks me to confirm destructive actions. “Do you really want me to delete X?” Yes, that’s one extra click. That click can save a project.
+
+### My trade-off
+
+Here’s how I judged the remaining risk in my own setup at the time.
+
+| Risk                 | Precaution                              | Remaining risk                        |
+| -------------------- | --------------------------------------- | ------------------------------------- |
+| Credential theft     | Local hosting and environment variables | Low unless the machine is compromised |
+| Destructive commands | Command guard and confirmation          | Low                                   |
+| Prompt injection     | No complete solution                    | Medium                                |
+| Context leakage      | Local hosting                           | Low                                   |
+| Autonomous actions   | Review scheduled jobs                   | Low                                   |
+
+Is that zero risk? No.<br />
+Is it acceptable to me? Yes.
+
+## Why I think it’s worth it
+
+Over the last month, I’ve:
+
+- **Saved more than 40 hours** on repetitive work
+- Fully automated **three workflows**
+- Had skills built that I couldn’t have built myself
+- Had **zero incidents** (knock on wood)
+
+My assistant helps organize my Obsidian vault. It’s sorted more than 200 files so far. It also manages my tasks and reminders, checks my email and summarizes it, deploys to Vercel and writes documentation.
+
+And yes, it’s helping me write this article.
+
+The amount of time I get back is **ridiculous**.
+
+## Where I’ve landed
+
+Clawdbot carries real risks.
+
+So do cars, electricity and the internet. We use them every day because the benefits are worth the risks **when we take precautions**.
+
+My own list looks like this:
+
+1. Run the assistant locally.
+2. Use Destructive Command Guard.
+3. Isolate experiments in a sandbox.
+4. Rotate credentials regularly.
+5. Keep backups of everything.
+
+With those choices, the risk feels manageable to me. And the upside of an AI assistant that actually **works** has been worth it.
+
+## Should you use it?
+
+My honest answer is **it depends**.
+
+I’d consider it if you’re technically comfortable, understand which permissions you’re granting, are willing to spend time on security and know how to handle an incident.
+
+I’d steer clear if you just want something that works out of the box, are unfamiliar with API keys or terminal access, or handle sensitive data you absolutely can’t afford to expose.
+
+It takes work to use a tool like this responsibly.
+
+## One last thought
+
+I take the risks of Clawdbot seriously. I also think AI-assisted work is coming, whether we like it or not.
+
+The question I’m asking myself is **how do I use AI safely?**
+
+My answer so far is to keep it local, isolate it, put safeguards in place and go in with my eyes open.
+
+That’s what lets me enjoy how powerful it is.
+
+---
+
+_Octo 🐙 helped me write this article. The irony hasn’t escaped me._
+
+_Want to try it at your own risk? → [clawdbot/clawdbot](https://github.com/clawdbot/clawdbot)_
+
+_Questions about my setup? Send me a message on [Twitter/X](https://twitter.com/thomasansems)._

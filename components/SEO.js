@@ -1,251 +1,107 @@
 import Head from 'next/head'
 import { useRouter } from 'next/router'
-import siteMetadata from '@/data/siteMetadata'
+import meta from '@/data/siteMetadata'
 
-const generateLinks = (router, availableLocales) =>
-  availableLocales.map((locale) => (
-    <link
-      key={locale}
-      rel={
-        // Here we do as follow: Default langage is canonical
-        // if default langage is not present, we get the first element of the langage array by default
-        // Because the functions should be deterministic, it keep the same(s) link as canonical or alternante
-        locale === router.defaultLocale
-          ? 'canonical'
-          : !availableLocales.includes(router.defaultLocale) && locale === availableLocales[0]
-          ? 'canonical'
-          : 'alternate'
-      }
-      hrefLang={locale}
-      href={`${siteMetadata.siteUrl}${locale === router.defaultLocale ? '' : `/${locale}`}${
-        router.asPath
-      }`}
-    />
-  ))
-
-// export const PageSeo = ({ title, description, availableLocales }) => {
-//   const router = useRouter()
-//   return (
-//     <Head>
-//       <title>{`${title}`}</title>
-//       <meta name="robots" content="follow, index" />
-//       <meta name="description" content={description} />
-//       <meta property="og:url" content={`${siteMetadata.siteUrl}${router.asPath}`} />
-//       <meta property="og:type" content="website" />
-//       <meta property="og:site_name" content={siteMetadata.title[router.locale]} />
-//       <meta property="og:description" content={description} />
-//       <meta property="og:title" content={title} />
-//       <meta property="og:image" content={`${siteMetadata.siteUrl}${siteMetadata.socialBanner}`} />
-//       <meta property="og:locale" content={router.locale} />
-//       {availableLocales &&
-//         availableLocales
-//           .filter((locale) => locale !== router.locale)
-//           .map((locale) => <meta key={locale} property="og:locale:alternate" content={locale} />)}
-//       <meta name="twitter:card" content="summary_large_image" />
-//       <meta name="twitter:site" content={siteMetadata.twitter} />
-//       <meta name="twitter:title" content={title} />
-//       <meta name="twitter:description" content={description} />
-//       <meta name="twitter:image" content={`${siteMetadata.siteUrl}${siteMetadata.socialBanner}`} />
-//       {availableLocales && generateLinks(router, availableLocales)}
-//     </Head>
-//   )
-// }
-
-const CommonSEO = ({ title, description, ogType, ogImage, twImage, availableLocales }) => {
-  const router = useRouter()
+export function PageSEO({
+  title,
+  description,
+  image,
+  availableLocales,
+  post,
+  project,
+  noindex = false,
+}) {
+  const { locale, locales, asPath } = useRouter()
+  const path = asPath.split(/[?#]/)[0].replace(/\/$/, '')
+  const url = (lang) =>
+    meta.siteUrl + (lang === 'nl' ? '/nl' : '') + (path || (lang === 'en' ? '/' : ''))
+  const canonical = url(locale)
+  const lang = locale === 'nl' ? 'nl-NL' : 'en-GB'
+  const languages = availableLocales || locales
+  const name = title ? title + ' — Thomas Ansems' : meta.title[locale]
+  const summary = description || meta.description[locale]
+  const cover = new URL(image || meta.socialBanner, meta.siteUrl).href
+  const person = {
+    '@type': 'Person',
+    '@id': meta.siteUrl + '/#thomas',
+    name: meta.author,
+    url: meta.siteUrl + '/',
+    jobTitle: locale === 'nl' ? 'Webarchitect' : 'Web architect',
+    image: meta.siteUrl + meta.image,
+    sameAs: [meta.github, meta.linkedin],
+  }
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': post
+      ? 'BlogPosting'
+      : project
+      ? 'CreativeWork'
+      : path === '/blog'
+      ? 'Blog'
+      : path === '/about'
+      ? 'ProfilePage'
+      : path
+      ? 'WebPage'
+      : 'WebSite',
+    name,
+    description: summary,
+    url: canonical,
+    inLanguage: lang,
+    image: cover,
+    author: person,
+    ...(path === '/about' ? { mainEntity: person } : {}),
+    ...(post
+      ? {
+          headline: title,
+          datePublished: post.date,
+          dateModified: post.lastmod || post.date,
+          keywords: post.tags,
+          mainEntityOfPage: canonical,
+          publisher: person,
+        }
+      : {}),
+  }
   return (
     <Head>
-      <title>{title}</title>
-      <meta name="robots" content="follow, index" />
-      <meta name="description" content={description} />
-      <meta property="og:url" content={`${siteMetadata.siteUrl}${router.asPath}`} />
-      <meta property="og:type" content={ogType} />
-      <meta property="og:site_name" content={siteMetadata.title[router.locale]} />
-      <meta property="og:description" content={description} />
-      <meta property="og:title" content={title} />
-      {ogImage.constructor.name === 'Array' ? (
-        ogImage.map(({ url }) => <meta property="og:image" content={url} key={url} />)
-      ) : (
-        <meta property="og:image" content={ogImage} key={ogImage} />
-      )}
-      <meta property="og:locale" content={router.locale} />
-      {availableLocales &&
-        availableLocales
-          .filter((locale) => locale !== router.locale)
-          .map((locale) => <meta key={locale} property="og:locale:alternate" content={locale} />)}
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:site" content={siteMetadata.twitter} />
-      <meta name="twitter:title" content={title} />
-      <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={twImage} />
-      {availableLocales && generateLinks(router, availableLocales)}
-    </Head>
-  )
-}
-
-// export const BlogSeo = ({
-//   authorDetails,
-//   title,
-//   summary,
-//   date,
-//   lastmod,
-//   url,
-//   availableLocales,
-//   images = [],
-// }) => {
-export const PageSEO = ({ title, description, availableLocales }) => {
-  const ogImageUrl = siteMetadata.siteUrl + siteMetadata.socialBanner
-  const twImageUrl = siteMetadata.siteUrl + siteMetadata.socialBanner
-  return (
-    <CommonSEO
-      title={title}
-      description={description}
-      ogType="website"
-      ogImage={ogImageUrl}
-      twImage={twImageUrl}
-      availableLocales={availableLocales}
-    />
-  )
-}
-
-export const TagSEO = ({ title, description, availableLocales }) => {
-  const ogImageUrl = siteMetadata.siteUrl + siteMetadata.socialBanner
-  const twImageUrl = siteMetadata.siteUrl + siteMetadata.socialBanner
-  const router = useRouter()
-  return (
-    <>
-      <CommonSEO
-        title={title}
-        description={description}
-        ogType="website"
-        ogImage={ogImageUrl}
-        twImage={twImageUrl}
-        availableLocales={availableLocales}
-      />
-      <Head>
+      <title>{name}</title>
+      <meta name="description" content={summary} />
+      <meta name="author" content={meta.author} />
+      {noindex && <meta name="robots" content="noindex" />}
+      {!noindex && <link rel="canonical" href={canonical} />}
+      {!noindex &&
+        languages.map((l) => <link key={l} rel="alternate" hrefLang={l} href={url(l)} />)}
+      {!noindex && (
         <link
-          key={router.locale}
           rel="alternate"
-          type="application/rss+xml"
-          title={`${description} - RSS feed`}
-          href={`${siteMetadata.siteUrl}${router.asPath}/feed${
-            router.locale === router.defaultLocale ? '' : `.${router.locale}`
-          }.xml`}
+          hrefLang="x-default"
+          href={url(languages.includes('en') ? 'en' : locale)}
         />
-      </Head>
-    </>
-  )
-}
-
-export const BlogSEO = ({
-  authorDetails,
-  title,
-  summary,
-  date,
-  lastmod,
-  url,
-  availableLocales,
-  images = [],
-}) => {
-  const router = useRouter()
-  const publishedAt = new Date(date).toISOString()
-  const modifiedAt = new Date(lastmod || date).toISOString()
-  let imagesArr =
-    images.length === 0
-      ? [siteMetadata.socialBanner]
-      : typeof images === 'string'
-      ? [images]
-      : images
-
-  const featuredImages = imagesArr.map((img) => {
-    return {
-      '@type': 'ImageObject',
-      url: img.includes('http') ? img : siteMetadata.siteUrl + img,
-    }
-  })
-
-  let authorList
-  if (authorDetails) {
-    authorList = authorDetails.map((author) => {
-      return {
-        '@type': 'Person',
-        name: author.name,
-      }
-    })
-  } else {
-    authorList = {
-      '@type': 'Person',
-      name: siteMetadata.author,
-    }
-  }
-
-  const structuredData = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': url,
-    },
-    headline: title,
-    image: featuredImages,
-    datePublished: publishedAt,
-    dateModified: modifiedAt,
-    author: authorList,
-    publisher: {
-      '@type': 'Organization',
-      name: siteMetadata.author,
-      logo: {
-        '@type': 'ImageObject',
-        url: `${siteMetadata.siteUrl}${siteMetadata.siteLogo}`,
-      },
-    },
-    description: summary,
-  }
-
-  const twImageUrl = featuredImages[0].url
-
-  return (
-    <>
-      <CommonSEO
-        title={title}
-        description={summary}
-        ogType="article"
-        ogImage={featuredImages}
-        twImage={twImageUrl}
-        availableLocales={availableLocales}
+      )}
+      <link
+        rel="alternate"
+        type="application/rss+xml"
+        href={meta.siteUrl + (locale === 'nl' ? '/feed.nl.xml' : '/feed.xml')}
+        title={'Thomas Ansems · ' + locale.toUpperCase()}
       />
-      <Head>
-        {/* <title>{`${title}`}</title>
-        <meta name="robots" content="follow, index" />
-        <meta name="description" content={summary} />
-        <meta property="og:url" content={`${siteMetadata.siteUrl}${router.asPath}`} />
-        <meta property="og:type" content="article" />
-        <meta property="og:site_name" content={siteMetadata.title[router.locale]} />
-        <meta property="og:description" content={summary} />
-        <meta property="og:title" content={title} />
-        {featuredImages.map((img) => (
-          <meta property="og:image" content={img.url} key={img.url} />
-        ))}
-        <meta property="og:locale" content={router.locale} />
-        {availableLocales &&
-          availableLocales
-            .filter((locale) => locale !== router.locale)
-            .map((locale) => <meta key={locale} property="og:locale:alternate" content={locale} />)}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:site" content={siteMetadata.twitter} />
-        <meta name="twitter:title" content={title} />
-        <meta name="twitter:description" content={summary} />
-        <meta name="twitter:image" content={featuredImages[0].url} /> */}
-        {date && <meta property="article:published_time" content={publishedAt} />}
-        {lastmod && <meta property="article:modified_time" content={modifiedAt} />}
-        {availableLocales && generateLinks(router, availableLocales)}
+      <meta property="og:type" content={post ? 'article' : 'website'} />
+      <meta property="og:title" content={name} />
+      <meta property="og:site_name" content={meta.author} />
+      <meta property="og:url" content={canonical} />
+      <meta property="og:description" content={summary} />
+      <meta property="og:locale" content={lang.replace('-', '_')} />
+      <meta property="og:image" content={cover} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={name} />
+      <meta name="twitter:description" content={summary} />
+      <meta name="twitter:image" content={cover} />
+      {post && <meta property="article:published_time" content={post.date} />}
+      {!noindex && (
         <script
+          key="schema"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(structuredData, null, 2),
-          }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}
         />
-      </Head>
-    </>
+      )}
+    </Head>
   )
 }

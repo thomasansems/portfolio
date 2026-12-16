@@ -1,0 +1,159 @@
+---
+title: 'Clawdbot and the Moment AI Finally Clicked'
+date: '2026-01-27'
+tags: ['ai', 'automation', 'developer-experience', 'clawdbot']
+draft: false
+summary: 'That strange feeling when a piece of technology reminds you of buying your first NFT or holding your first Pokémon card. It feels unreal, and somehow exactly like the thing you always wanted.'
+---
+
+## That feeling
+
+You know that feeling. You buy your first NFT and think, “Wait, is this really mine?” Or you hold your first Pokémon card, that shiny Charizard, and suddenly you understand what all the fuss is about.
+
+That’s how Clawdbot feels.
+
+It has its flaws and there are plenty of things it can’t solve. But it gave me one of those rare moments when AI finally **clicks**.
+
+## What exactly is it?
+
+Clawdbot is an AI assistant you run locally. Install it, connect it to Telegram, WhatsApp or Signal, and you have an assistant that does things for you.
+
+Sounds boring? I thought so too.
+
+Then one morning, while I was drinking my coffee, a notification came in.
+
+> 📅 **Today’s calendar**
+>
+> - Poster Carnaval! — 7 PM
+> - Build the future — 7 PM
+>
+> 📧 **Top 10 important emails**
+>
+> 1. 🟢 International Card Services — Documents uploaded
+> 2. 🟢 80,000 Hours Job Board — 45 new roles
+>
+> …
+
+I hadn’t asked for that. Octo, my assistant 🐙, had checked my email, looked at my calendar and decided I needed to know.
+
+## What opened my eyes
+
+This kind of automation has been around for years. I’ve used Zapier, IFTTT and n8n. Two things about this experience caught me by surprise.
+
+### Skills that fix themselves
+
+I needed Todoist. So I said:
+
+> “Use Todoist.”
+
+Octo checked whether a skill existed. It did, but the metadata was in the wrong format. Multiline YAML instead of single-line JSON. Long story.
+
+What happened next?
+
+Octo **fixed all 17 skills automatically**, wrote the configuration patches, restarted the gateway and added the task.
+
+> ✅ Added to your shopping list
+>
+> - Ice pops
+> - Oral rehydration salts
+> - Tea
+> - Strawberries
+> - Grapes
+
+It just happened. I didn’t get a “Sorry, that didn’t work” or have to open a ticket. It sorted itself out.
+
+### From a GitHub link to a working skill
+
+I sent a GitHub link to a transformation protocol called Nika and asked:
+
+> “Can you make a skill of this?”
+
+Five minutes later:
+
+> ✅ **Nika skill created!** 🦋
+>
+> - Cloned the repository
+> - Created SKILL.md with the right metadata
+> - Kept all reference documents intact
+> - Described the full Nika transformation protocol in the skill
+
+It understood that a GitHub repository could become a skill. It read the structure, wrote the SKILL.md and registered it. I didn’t have to explain how skills work.
+
+## Why this feels so strange
+
+I’ve been building software for 15 years. I know how these systems work. LLMs, APIs, webhooks. There’s no magic involved.
+
+And yet.
+
+It felt unreal. I had to experience that change before I could understand it.
+
+I’d already seen GPT write code and used Zapier for automation. What caught my attention was **agency**.
+
+Octo has three things working together.
+
+- Access to my system through Clawdbot tools
+- Context about what I want from chat history and workspace memory
+- A way to take the initiative through scheduled jobs and heartbeats
+
+That combination makes it feel like working with a **colleague**.
+
+## What won me over
+
+**Morning email summary**
+
+At 8 every morning I get ten important emails, calendar items and an AI summary. I’d set it up as a cron job, but it kept getting stuck. Octo moved it to Clawdbot’s scheduler, fixed the timing and it’s been running smoothly for two weeks.
+
+**GitHub integration**
+
+“Connect my GitHub.” Five minutes later the CLI was installed, the account was connected and it had found more than 30 repositories. I could start managing repositories, tracking issues and working with pull requests.
+
+**n8n workflow builder**
+
+I asked for a way to make n8n workflows. Octo started a second agent that wrote over 4,500 lines of code, including builder modules, a test framework, an optimizer and six ready-to-use templates. The reply said “Ready to use immediately!” And it worked.
+
+**Destructive Command Guard**
+
+I installed a guard called dcg to prevent accidental file deletion or loss of uncommitted changes. Octo tested it straight away.
+
+> ❌ **BLOCKED** — Git hard reset<br /> > **Reason** — Destroys uncommitted changes<br /> > **Pack** — core.git
+
+It understood what the protection was for, tested it without wiping my workspace and reported that it worked.
+
+## Why you might care
+
+If you’re a developer, this is a way of using AI without constantly having to manage it.
+
+If you’re a founder, it’s a way of automating operations before hiring a DevOps engineer.
+
+If you’re just curious, this is what AI feels like once it can do things beyond the chat.
+
+## A reality check
+
+Is it perfect? No.
+
+- Skills can still break.
+- Managing context takes practice.
+- You need to know what to ask for and what to leave alone.
+- Privacy is your responsibility. It runs locally and still needs access to your accounts.
+
+Even with those caveats, **this feels like the future we always wanted**.
+
+I finally have the sense that AI is working **with** me.
+
+## Looking back
+
+That first Pokémon card.<br />
+That first NFT.<br />
+The first time you used Spotify and wondered why you ever had MP3s.
+
+Clawdbot gave me that moment with AI assistants.
+
+It still has rough edges, it still gets things wrong, and it clicked for me anyway.
+
+That little “oh, damn, this is it” moment is what I’d been waiting for.
+
+---
+
+_It’s been running on my machine for two weeks. Telegram connected. Skills for GitHub, Todoist, n8n, Gmail, Raindrop, Tesla and more. Octo 🐙 is officially my favourite colleague._
+
+_Want to try it yourself? → [clawdbot/clawdbot](https://github.com/clawdbot/clawdbot)_

@@ -1,5 +1,3 @@
-import { work } from './projects.js'
-
 // One gesture chooses one destination. The same rail can be traversed in either direction.
 export const clamp = (v, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v))
 export function ease(a, b, x) {
@@ -9,11 +7,7 @@ export function ease(a, b, x) {
 export const mix = (a, b, u) => a + (b - a) * u
 export const focus = 8.5,
   span = 22
-export const palette = ['#ff5724', ...work.map((project) => project.accent)]
-export const stops = [
-  ['Orbit', 'split', 'An interactive ASCII planet with rings of orange stardust'],
-  ...work.map(({ title, gesture, sculpture }) => [title, gesture, sculpture]),
-]
+export const palette = ['#ff5724', '#549bff', '#ffcd37', '#70dbe6', '#ff7640', '#e4a66c']
 
 // Quintic motion has zero speed and acceleration at both ends.
 export function route(t) {
@@ -41,7 +35,7 @@ export function navigatorFor(state, { reduced, blocked, onLaunch, onLand }) {
     lastDirection = 0
   let total = 0,
     consumed = false
-  const wrap = (i) => (i + stops.length) % stops.length
+  const wrap = (i) => (i + palette.length) % palette.length
   function select(index, dir = 1) {
     const dest = wrap(index)
     if (trip) {

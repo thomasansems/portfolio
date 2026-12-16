@@ -1,18 +1,21 @@
 const siteMetadata = {
-  title: { en: 'Thomas Ansems Develop', nl: 'Thomas Ansems Develop' },
+  title: {
+    en: 'Thomas Ansems — Web architect & creative developer',
+    nl: 'Thomas Ansems — Webarchitect en creatief ontwikkelaar',
+  },
   author: 'Thomas Ansems',
-  headerTitle: { en: 'EN Thomas', nl: 'NL Thomas' },
+  headerTitle: { en: 'Thomas Ansems', nl: 'Thomas Ansems' },
   description: {
-    en: 'Thomas Ansems, a full-stack engineer in the Netherlands building web applications, AI tools and interactive 3D experiments.',
-    nl: 'Thomas Ansems, full-stack engineer uit Nederland. Ik bouw webapplicaties, AI-tools en interactieve 3D-experimenten.',
+    en: 'Thomas Ansems, a web architect and creative developer in the Netherlands building web applications, AI tools and interactive 3D experiments.',
+    nl: 'Thomas Ansems, webarchitect en creatief ontwikkelaar uit Nederland. Ik bouw webapplicaties, AI-tools en interactieve 3D-experimenten.',
   },
   language: 'en-us',
   theme: 'system', // system, dark or light
-  siteUrl: 'https://thomasansems.nl/',
+  siteUrl: 'https://www.thomasansems.nl',
   siteRepo: 'https://github.com/thomasansems/portfolio',
   siteLogo: '/static/images/me.jpeg',
   image: '/static/images/me.jpeg',
-  socialBanner: '/static/images/twitter-card.png',
+  socialBanner: '/static/images/orbit-share.jpg',
   email: 'me@thomasansems.nl',
   mail: 'mailto:me@thomasansems.nl',
   github: 'https://github.com/thomasansems',

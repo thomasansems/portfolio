@@ -1,38 +1,46 @@
-import siteMetadata from '@/data/siteMetadata'
+import { useState } from 'react'
 import { PageSEO } from '@/components/SEO'
-import useTranslation from 'next-translate/useTranslation'
-import SocialIcon from '@/components/social-icons'
+import { Social } from '@/components/Portrait'
+import meta from '@/data/siteMetadata'
 
-export async function getStaticProps({ locale, locales }) {
-  return { props: { locale, availableLocales: locales } }
+export async function getStaticProps({ locale }) {
+  return { props: { locale } }
 }
-
-export default function Contact({ locale, availableLocales }) {
-  const { t } = useTranslation()
+export default function Contact({ locale }) {
+  const nl = locale === 'nl'
+  const [message, setMessage] = useState('')
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(meta.email)
+      setMessage(nl ? 'Gekopieerd' : 'Copied')
+    } catch {
+      const range = document.createRange()
+      range.selectNodeContents(document.querySelector('.email'))
+      window.getSelection().removeAllRanges()
+      window.getSelection().addRange(range)
+      setMessage(nl ? 'E-mailadres geselecteerd' : 'Email selected')
+    }
+    setTimeout(() => setMessage(''), 2200)
+  }
   return (
     <>
       <PageSEO
-        title={`${t('headerNavLinks:contact')} - ${siteMetadata.author}`}
-        description={siteMetadata.description[locale]}
-        availableLocales={availableLocales}
+        title="Contact"
+        description={
+          nl
+            ? 'Neem contact op met Thomas Ansems voor webarchitectuur, AI-projecten en interactieve websites.'
+            : 'Contact Thomas Ansems about web architecture, AI projects and interactive websites.'
+        }
       />
-      <div>
-        <div className="space-y-2 pt-6 pb-8 md:space-y-5">
-          <h1 className="text-3xl font-extrabold leading-9 tracking-tight text-gray-900 dark:text-gray-100 sm:text-4xl sm:leading-10 md:text-6xl md:leading-14">
-            {t('contact:title')}
-          </h1>
-          <p className="text-lg leading-7 text-gray-800 dark:text-gray-100">
-            {t('contact:subtitle')}
-          </p>
-        </div>
-        <div className="container py-6">
-          <div className="flex flex-wrap">
-            <div className="mb-3 flex justify-center space-x-4">
-              <SocialIcon kind="mail" href={siteMetadata.mail} size="8" />
-              <SocialIcon kind="linkedin" href={siteMetadata.linkedin} size="8" />
-            </div>
-          </div>
-        </div>
+      <h1 className="display-title">{nl ? 'Contact' : 'Get in touch'}</h1>
+      <a href={meta.mail} className="email">
+        {meta.email}
+      </a>
+      <div className="links">
+        <button onClick={copy} aria-live="polite">
+          {message || (nl ? 'Kopieer e-mailadres' : 'Copy email')}
+        </button>
+        <Social />
       </div>
     </>
   )

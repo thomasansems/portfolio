@@ -1,12 +1,12 @@
 @font-face {
   font-family: Inter;
-  src: url(./fonts/inter.woff2) format('woff2');
+  src: url(/orbit/fonts/inter.woff2) format('woff2');
   font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
   font-family: Plex;
-  src: url(./fonts/mono.woff2) format('woff2');
+  src: url(/orbit/fonts/mono.woff2) format('woff2');
   font-display: swap;
 }
 :root {
@@ -150,10 +150,7 @@ footer button {
   align-items: center;
   transition: color 0.25s;
 }
-.brand svg {
-  width: clamp(52px, 4.35vw, 76px);
-  height: auto;
-}
+
 nav {
   display: flex;
   align-items: center;
@@ -210,7 +207,7 @@ nav a[aria-current]:after {
   transition: transform 0.55s var(--ease), opacity 0.35s;
   user-select: none;
 }
-h1 {
+.hero-name {
   font-size: min(10.8vw, 18.75vh);
   font-weight: 552;
   line-height: 0.91;
@@ -399,7 +396,6 @@ footer {
   }
 }
 .reading .intro,
-.reading footer,
 .menu-open .intro,
 .menu-open footer {
   opacity: 0;
@@ -410,7 +406,6 @@ footer {
 .menu-open .intro {
   transform: translate(-10%, -46%);
 }
-.reading footer,
 .menu-open footer {
   transform: translateY(25px);
 }
@@ -428,18 +423,12 @@ footer {
 .inner {
   position: relative;
   margin: 0 var(--gutter);
-  padding: calc(var(--edge) + max(110px, 11vh)) 0 90px;
+  padding: calc(var(--edge) + max(110px, 11vh)) 0 calc(var(--edge) + 115px);
 }
 #content {
   width: min(59vw, 980px);
   animation: up 0.75s var(--ease);
   outline: none;
-}
-.close {
-  position: absolute;
-  right: 0;
-  top: calc(var(--edge) + max(110px, 11vh));
-  background: #080808cc;
 }
 @keyframes reveal {
   from {
@@ -452,14 +441,14 @@ footer {
     transform: translateY(42px);
   }
 }
-h2 {
+.display-title {
   font-size: clamp(4rem, 8vw, 10rem);
   line-height: 1;
   letter-spacing: -0.061em;
   font-weight: 545;
   margin: 0 0 0.58em -0.045em;
 }
-h2:after {
+.display-title:after {
   content: '.';
   color: var(--orange);
 }
@@ -658,7 +647,7 @@ noscript {
   .menu-open .intro {
     transform: translate(-10%, 0);
   }
-  h1 {
+  .hero-name {
     font-size: min(16vw, 14.4vh);
   }
   .intro p {
@@ -690,9 +679,7 @@ noscript {
   .brand {
     z-index: 2;
   }
-  .brand svg {
-    width: 48px;
-  }
+
   #menu {
     display: flex;
     width: 44px;
@@ -779,15 +766,10 @@ noscript {
   .inner {
     padding: calc(var(--edge) + 94px) 0 55px;
   }
-  .close {
-    top: calc(var(--edge) + 94px);
-    width: 38px;
-    right: 0;
-  }
   #content {
     width: 100%;
   }
-  h2 {
+  .display-title {
     font-size: 11.2vw;
     margin-bottom: 0.9em;
   }
@@ -810,7 +792,7 @@ noscript {
   }
 }
 @media (max-aspect-ratio: 3/4) {
-  h1 {
+  .hero-name {
     font-size: min(20.35vw, 13.7svh);
   }
   .intro {
@@ -882,7 +864,7 @@ noscript {
   .inner {
     padding-top: calc(var(--edge) + 115px);
   }
-  h1 {
+  .hero-name {
     font-size: min(18vw, 13.3svh);
   }
   .intro {
@@ -890,6 +872,10 @@ noscript {
   }
 }
 @media (max-width: 355px) {
+  .guide {
+    left: 55%;
+    font-size: 0.67rem;
+  }
   .scale {
     width: 19px;
   }
@@ -1055,7 +1041,7 @@ body[data-scene='4'] #projectTitle {
   font-size: min(8.7vw, 13.7vh);
   line-height: 0.893;
 }
-@media (max-width: 1090px) {
+@media (max-width: 1350px) {
   .guide .dragText {
     display: none;
   }
@@ -1137,8 +1123,9 @@ body[data-scene='4'] #projectTitle {
     margin-right: 0.65em;
   }
 }
-@media (max-width: 435px) {
-  .guide .holdText {
+@media (max-width: 1100px) and (min-width: 721px), (max-width: 696px) {
+  .guide .holdText,
+  .guide i {
     display: none;
   }
 }
@@ -1220,7 +1207,7 @@ body[data-scene='4'] #projectTitle {
 }
 .story-label a,
 .story h3,
-.story h2:after,
+.story .display-title:after,
 .story .links a:hover {
   color: var(--story-accent);
 }
@@ -1230,7 +1217,7 @@ body[data-scene='4'] #projectTitle {
 .story-label a:hover {
   color: var(--ink);
 }
-.story h2 {
+.story .display-title {
   margin: 0.34em 0 0.63em -0.035em;
   font-size: clamp(3rem, 5.2vw, 6.6rem);
   line-height: 1.02;
@@ -1284,7 +1271,7 @@ body[data-scene='4'] #projectTitle {
   .story figcaption {
     margin-top: 0.66rem;
   }
-  .story h2 {
+  .story .display-title {
     max-width: 100%;
     font-size: clamp(2.2rem, 6vw, 4rem);
   }
@@ -1300,7 +1287,7 @@ body[data-scene='4'] #projectTitle {
     gap: 0.9rem;
     padding-right: 40px;
   }
-  .story h2 {
+  .story .display-title {
     font-size: clamp(2rem, 9.6vw, 3.9rem);
     margin-top: 0.54em;
   }

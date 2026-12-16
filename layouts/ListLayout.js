@@ -1,58 +1,110 @@
-import Link from '@/components/Link'
-import Tag from '@/components/Tag'
-import siteMetadata from '@/data/siteMetadata'
-import { useState } from 'react'
-import Pagination from '@/components/Pagination'
-import formatDate from '@/lib/utils/formatDate'
-import useTranslation from 'next-translate/useTranslation'
+import Link from 'next/link'
 import { useRouter } from 'next/router'
+import { useState } from 'react'
 
-export default function ListLayout({ posts, title, initialDisplayPosts = [], pagination }) {
-  const { t } = useTranslation()
+export function dateLabel(date, locale) {
+  return new Intl.DateTimeFormat(locale === 'nl' ? 'nl-NL' : 'en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(date))
+}
+
+export default function ListLayout({
+  posts,
+  title,
+  pageNumber = 1,
+  pageSize = posts.length || 1,
+  tag = false,
+}) {
   const { locale } = useRouter()
-
+  const nl = locale === 'nl'
+  const [query, setQuery] = useState('')
+  const q = query.toLowerCase().trim()
+  const visible = q
+    ? posts.filter((post) =>
+        [post.title, post.summary, ...post.tags].join(' ').toLowerCase().includes(q)
+      )
+    : posts.slice((pageNumber - 1) * pageSize, pageNumber * pageSize)
+  const pages = Math.ceil(posts.length / pageSize)
   return (
-    <>
-      <div>
-        <div className="space-y-2 pt-6 pb-8 md:space-y-5">
-          <h1 className="text-3xl font-extrabold leading-9 tracking-tight text-gray-900 dark:text-gray-100 sm:text-4xl sm:leading-10 md:text-6xl md:leading-14">
-            {title}
-          </h1>
-        </div>
-        <ul>
-          {!initialDisplayPosts.length && 'No posts found.'}
-          {initialDisplayPosts.map((frontMatter) => {
-            const { slug, date, title, summary, tags } = frontMatter
-            return (
-              <li key={slug} className="py-4">
-                <article className="space-y-2 xl:grid xl:grid-cols-4 xl:items-baseline xl:space-y-0">
-                  <dl>
-                    <dt className="sr-only">{t('common:pub')}</dt>
-                    <dd className="text-base font-medium leading-6 text-gray-800 dark:text-gray-100">
-                      <time dateTime={date}>{formatDate(date, locale)}</time>
-                    </dd>
-                  </dl>
-                  <div className="space-y-3 xl:col-span-3">
-                    <div>
-                      <h3 className="text-2xl font-bold leading-8 tracking-tight">
-                        <Link href={`/blog/${slug}`} className="text-gray-900 dark:text-gray-100">
-                          {title}
-                        </Link>
-                      </h3>
-                    </div>
-                    <div className="prose max-w-none text-gray-800 dark:text-gray-100">
-                      {summary}
-                    </div>
-                  </div>
-                </article>
-              </li>
-            )
-          })}
-        </ul>
-      </div>
-      {pagination && pagination.totalPages > 1 && (
-        <Pagination currentPage={pagination.currentPage} totalPages={pagination.totalPages} />
+    <div className="journal">
+      {tag && (
+        <Link href="/tags">
+          <a className="back">← {nl ? 'Onderwerpen' : 'Topics'}</a>
+        </Link>
       )}
-    </>
+      <h1 className="display-title">{title}</h1>
+      <div className="journal-tools">
+        <label>
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            aria-hidden="true"
+          >
+            <circle cx="8" cy="8" r="6" />
+            <path d="m13 13 5 5" />
+          </svg>
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            aria-label={nl ? 'Zoek artikelen' : 'Search articles'}
+            placeholder={nl ? 'Zoek artikelen' : 'Search articles'}
+          />
+        </label>
+        <Link href={tag ? '/blog' : '/tags'}>
+          <a>{tag ? 'Blog' : nl ? 'Onderwerpen' : 'Topics'} ↗</a>
+        </Link>
+        <a href={nl ? '/feed.nl.xml' : '/feed.xml'}>RSS</a>
+      </div>
+      <div aria-live="polite">
+        {visible.map(({ slug, date, title, summary }) => (
+          <Link key={slug} href={'/blog/' + slug} scroll={false}>
+            <a className="entry">
+              <time dateTime={date}>{dateLabel(date, locale)}</time>
+              <div>
+                <h2>{title}</h2>
+                <p>{summary}</p>
+              </div>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </Link>
+        ))}
+        {!visible.length && (
+          <p className="note">
+            {nl
+              ? 'Geen artikelen gevonden. Probeer een ander zoekwoord.'
+              : 'No articles found. Try a different search.'}
+          </p>
+        )}
+      </div>
+      {!q && pages > 1 && (
+        <div className="pagination">
+          {pageNumber > 1 ? (
+            <Link href={pageNumber === 2 ? '/blog' : '/blog/page/' + (pageNumber - 1)}>
+              <a>← {nl ? 'Nieuwer' : 'Newer'}</a>
+            </Link>
+          ) : (
+            <span />
+          )}
+          <span>
+            {pageNumber} / {pages}
+          </span>
+          {pageNumber < pages ? (
+            <Link href={'/blog/page/' + (pageNumber + 1)}>
+              <a>{nl ? 'Ouder' : 'Older'} →</a>
+            </Link>
+          ) : (
+            <span />
+          )}
+        </div>
+      )}
+    </div>
   )
 }

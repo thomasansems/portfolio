@@ -2,14 +2,14 @@ const withBundleAnalyzer = require('@next/bundle-analyzer')({
   enabled: process.env.ANALYZE === 'true',
 })
 
-const nextTranslate = require('next-translate')
+const { locales, defaultLocale } = require('./i18n.json')
 
 const ContentSecurityPolicy = `
   default-src 'self';
   script-src 'self' 'unsafe-eval' 'unsafe-inline' giscus.app;
   style-src 'self' 'unsafe-inline';
   img-src * blob: data:;
-  media-src 'none';
+  media-src 'self';
   connect-src *;
   font-src 'self';
   frame-src giscus.app
@@ -53,51 +53,53 @@ const securityHeaders = [
   },
 ]
 
-module.exports = nextTranslate(
-  withBundleAnalyzer({
-    reactStrictMode: true,
-    pageExtensions: ['js', 'jsx', 'md', 'mdx'],
-    eslint: {
-      dirs: ['pages', 'components', 'lib', 'layouts', 'scripts'],
-    },
-    // Keep / on the interactive homepage even for Dutch browsers. /nl stays localized.
-    i18n: { localeDetection: false },
-    async redirects() {
-      return [
-        {
-          source: '/blog/from-bmw-engineer-to-platform-builder',
-          destination: '/blog',
-          permanent: false,
-        },
-      ]
-    },
-    async rewrites() {
-      return {
-        beforeFiles: [{ source: '/en', destination: '/orbit/index.html', locale: false }],
-      }
-    },
-    async headers() {
-      return [
-        {
-          source: '/(.*)',
-          headers: securityHeaders,
-        },
-      ]
-    },
-    webpack: (config, { dev, isServer }) => {
-      config.module.rules.push({
-        test: /\.svg$/,
-        use: ['@svgr/webpack'],
-      })
+module.exports = withBundleAnalyzer({
+  reactStrictMode: true,
+  pageExtensions: ['js', 'jsx', 'md', 'mdx'],
+  eslint: {
+    dirs: ['pages', 'components', 'lib', 'layouts', 'scripts'],
+  },
+  // Both language roots are stable, shareable URLs.
+  i18n: { locales, defaultLocale, localeDetection: false },
+  async redirects() {
+    return [
+      {
+        source: '/tags/:tag(heysummon|career|entrepreneurship)',
+        destination: '/tags',
+        permanent: false,
+      },
+      { source: '/index', destination: '/', permanent: true },
+      { source: '/resume', destination: '/about', permanent: true },
+      { source: '/blog/page/1', destination: '/blog', permanent: true },
+      { source: '/orbit/index.html', destination: '/', permanent: true },
+      {
+        source: '/blog/from-bmw-engineer-to-platform-builder',
+        destination: '/blog',
+        permanent: false,
+      },
+    ]
+  },
+  async headers() {
+    return [
+      {
+        source: '/(.*)',
+        headers: securityHeaders,
+      },
+    ]
+  },
+  webpack: (config, { dev, isServer }) => {
+    config.module.rules.push({
+      test: /\.svg$/,
+      use: ['@svgr/webpack'],
+    })
 
-      // shader support
-      config.module.rules.push({
-        test: /\.(glb|glsl|vs|fs|vert|frag)$/,
-        exclude: /node_modules/,
-        use: ['raw-loader', 'glslify-loader'],
-      })
+    // shader support
+    config.module.rules.push({
+      test: /\.(glb|glsl|vs|fs|vert|frag)$/,
+      exclude: /node_modules/,
+      use: ['raw-loader', 'glslify-loader'],
+    })
 
-      return config
-    },
-  })
-)
+    return config
+  },
+})

@@ -1,4 +1,5 @@
-import { TagSEO } from '@/components/SEO'
+import { topicName } from '@/data/topicNames'
+import { PageSEO } from '@/components/SEO'
 import siteMetadata from '@/data/siteMetadata'
 import ListLayout from '@/layouts/ListLayout'
 import generateRss from '@/lib/generate-rss'
@@ -46,29 +47,26 @@ export async function getStaticProps({ params, defaultLocale, locale, locales })
     rss
   )
 
-  // Checking if available in other locale for SEO
-  const availableLocales = []
-  await locales.forEach(async (ilocal) => {
-    const otherLocale = ilocal !== defaultLocale ? ilocal : ''
-    const itags = await getAllTags('blog', otherLocale)
-    Object.entries(itags).map((itag) => {
-      if (itag[0] === params.tag) availableLocales.push(ilocal)
-    })
-  })
+  const keys = await Promise.all(
+    locales.map((l) => getAllTags('blog', l === defaultLocale ? '' : l))
+  )
+  const availableLocales = locales.filter((l, i) => Object.hasOwn(keys[i], params.tag))
 
   return { props: { posts: filteredPosts, tag: params.tag, locale, availableLocales } }
 }
 
 export default function Tag({ posts, tag, locale, availableLocales }) {
-  const title = tag[0].toUpperCase() + tag.split(' ').join('-').slice(1)
+  const title = topicName(tag, locale)
   return (
     <>
-      <TagSEO
-        title={`${tag} - ${siteMetadata.title[locale]}`}
-        description={`${tag} tags - ${siteMetadata.title[locale]}`}
+      <PageSEO
+        title={title}
+        description={
+          (locale === 'nl' ? 'Artikelen over ' : 'Articles about ') + title + ' · Thomas Ansems'
+        }
         availableLocales={availableLocales}
       />
-      <ListLayout posts={posts} title={title} />
+      <ListLayout tag posts={posts} title={title} />
     </>
   )
 }

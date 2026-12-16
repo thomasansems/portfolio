@@ -1,45 +1,37 @@
 import Document, { Html, Head, Main, NextScript } from 'next/document'
-class MyDocument extends Document {
+
+export default class PortfolioDocument extends Document {
   render() {
     return (
       <Html>
         <Head>
-          <link rel="apple-touch-icon" sizes="76x76" href="/static/favicons/apple-touch-icon.png" />
-          <link
-            rel="icon"
-            type="image/png"
-            sizes="32x32"
-            href="/static/favicons/favicon-32x32.png"
-          />
-          <link
-            rel="icon"
-            type="image/png"
-            sizes="16x16"
-            href="/static/favicons/favicon-16x16.png"
-          />
+          <noscript>
+            <style>{`
+              #menu, footer #sound, footer .controls, footer .guide, .journal-tools label { display:none }
+              @media(max-width:720px) {
+                header .brand { display:none }
+                header nav { display:flex;flex-flow:row wrap;position:static;background:none;gap:6px 12px;align-items:center;padding:0;justify-content:flex-start }
+                header nav a, header nav .contact, header .languages, header .languages a {font-size:.94rem;letter-spacing:normal;padding:0}
+              }
+            `}</style>
+          </noscript>
+          <meta name="theme-color" content="#080808" />
           <link rel="manifest" href="/static/favicons/site.webmanifest" />
-          <link rel="mask-icon" href="/static/favicons/safari-pinned-tab.svg" color="#5bbad5" />
-          <meta name="msapplication-TileColor" content="#000000" />
-          <meta name="theme-color" content="#000000" />
-          <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
           <link
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
-            rel="stylesheet"
+            rel="apple-touch-icon"
+            sizes="180x180"
+            href="/static/favicons/apple-touch-icon.png"
           />
+          <link rel="icon" type="image/svg+xml" href="/orbit/mark.svg" />
           <link
-            rel="stylesheet"
-            href="https://cdn.jsdelivr.net/npm/katex@0.13.11/dist/katex.min.css"
-            integrity="sha384-Um5gpz1odJg5Z4HAmzPtgZKdTBHZdw8S29IecapCSB31ligYPhHQZMIlWLYQGVoc"
+            rel="preload"
+            href="/orbit/fonts/inter.woff2"
+            as="font"
+            type="font/woff2"
             crossOrigin="anonymous"
           />
-          <script
-            async
-            defer
-            data-website-id="6aec0525-8659-4bcc-9073-84f6c516d687"
-            src="https://umami-one-gray.vercel.app/umami.js"
-          ></script>
         </Head>
-        <body className=" overflow-x-hidden bg-white text-black antialiased dark:bg-gray-900 dark:text-white">
+        <body>
           <Main />
           <NextScript />
         </body>
@@ -47,5 +39,3 @@ class MyDocument extends Document {
     )
   }
 }
-
-export default MyDocument

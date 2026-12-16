@@ -1,41 +1,26 @@
 import { getAllFilesFrontMatter } from '@/lib/mdx'
-import siteMetadata from '@/data/siteMetadata'
 import ListLayout from '@/layouts/ListLayout'
 import { PageSEO } from '@/components/SEO'
 
-import useTranslation from 'next-translate/useTranslation'
-
 export const POSTS_PER_PAGE = 5
-
-export async function getStaticProps({ locale, defaultLocale, locales }) {
-  const otherLocale = locale !== defaultLocale ? locale : ''
-  const posts = await getAllFilesFrontMatter('blog', otherLocale)
-  const initialDisplayPosts = posts.slice(0, POSTS_PER_PAGE)
-  const pagination = {
-    currentPage: 1,
-    totalPages: Math.ceil(posts.length / POSTS_PER_PAGE),
-  }
-
-  return {
-    props: { initialDisplayPosts, posts, pagination, locale, availableLocales: locales },
-  }
+export async function getStaticProps({ locale, defaultLocale }) {
+  const posts = await getAllFilesFrontMatter('blog', locale === defaultLocale ? '' : locale)
+  return { props: { locale, posts } }
 }
-
-export default function Blog({ posts, initialDisplayPosts, pagination, locale, availableLocales }) {
-  const { t } = useTranslation()
+export default function Blog({ locale, posts, pageNumber = 1, availableLocales }) {
+  const nl = locale === 'nl'
+  const title = nl ? 'Artikelen' : 'Writing'
+  const description = nl
+    ? 'Mijn ervaringen met webontwikkeling, AI en automatisering. Van mijn eerste website tot de agents die ik dagelijks gebruik.'
+    : 'Notes on web development, AI and automation, from my first website to the agents I use every day.'
   return (
     <>
       <PageSEO
-        title={`Blog - ${siteMetadata.author}`}
-        description={siteMetadata.description[locale]}
+        title={pageNumber === 1 ? 'Blog' : 'Blog · ' + pageNumber}
+        description={description}
         availableLocales={availableLocales}
       />
-      <ListLayout
-        posts={posts}
-        initialDisplayPosts={initialDisplayPosts}
-        pagination={pagination}
-        title={t('common:all')}
-      />
+      <ListLayout posts={posts} title={title} pageNumber={pageNumber} pageSize={POSTS_PER_PAGE} />
     </>
   )
 }

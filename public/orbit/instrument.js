@@ -1,5 +1,5 @@
 // Entirely synthesised sound. No AudioContext is created before the first opt-in.
-export function instrument(button, label) {
+export function instrument(button, report) {
   let audio,
     bus,
     filter,
@@ -96,8 +96,7 @@ export function instrument(button, label) {
     clearTimeout(timeout)
     if (audio.state !== 'running') await audio.resume()
     on = !on
-    button.setAttribute('aria-pressed', String(on))
-    label.textContent = on ? 'Sound on' : 'Sound off'
+    report(on)
     bus.gain.setTargetAtTime(on ? 0.86 : 0, audio.currentTime, on ? 0.36 : 0.06)
     if (on) note(2)
     else
