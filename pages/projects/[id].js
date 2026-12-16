@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from 'next/link'
+import ProjectTitle from '@/components/ProjectTitle'
 import { PageSEO } from '@/components/SEO'
 import { work, projectsFor } from '@/data/orbit'
 import { sceneUrl } from '@/components/LayoutWrapper'
@@ -16,7 +17,7 @@ export default function Project({ projectId, locale }) {
   const nl = locale === 'nl'
   const projects = projectsFor(locale)
   const index = projects.findIndex((p) => p.id === projectId)
-  const { title, type, headline, image, alt, story, tools, href, action, intro, movie } =
+  const { title, type, headline, lead, image, alt, story, tools, href, action, intro, movie } =
     projects[index]
   return (
     <>
@@ -26,21 +27,40 @@ export default function Project({ projectId, locale }) {
           <Link href="/projects">
             <a>← {nl ? 'Werk' : 'Work'}</a>
           </Link>
-          <span>{title}</span>
+          <span>{movie ? type : title}</span>
         </div>
-        <h1 className="display-title">{headline}</h1>
+        <ProjectTitle project={projects[index]} />
+        {lead && <p className="project-lead">{lead}</p>}
         <div className="story-layout">
           <figure>
             {movie ? (
               <video
-                src="/static/media/christmas.mp4"
+                src="/static/media/nothing-special.mp4"
                 poster="/static/images/christmas.webp"
-                aria-label={nl ? 'Fragment uit de kerstfilm' : 'Christmas movie preview'}
+                aria-label={
+                  nl
+                    ? 'Nothing Special, kerstfilm met Nederlandse ondertiteling'
+                    : 'Nothing Special, a Christmas movie'
+                }
                 preload="none"
                 playsInline
-                muted
                 controls
-              />
+              >
+                <track
+                  kind="subtitles"
+                  srcLang="nl"
+                  label="Nederlands"
+                  src="/static/media/nothing-special.nl.vtt"
+                  default={nl}
+                />
+                <track
+                  kind="captions"
+                  srcLang="en"
+                  label="English"
+                  src="/static/media/nothing-special.en.vtt"
+                  default={!nl}
+                />
+              </video>
             ) : (
               <img src={image} alt={alt} width="620" height="360" />
             )}
@@ -52,7 +72,7 @@ export default function Project({ projectId, locale }) {
             )}
           </figure>
           <div className="story-copy">
-            <h2>{type}</h2>
+            <h2>{movie ? headline : type}</h2>
             {story.map((p) => (
               <p key={p}>{p}</p>
             ))}

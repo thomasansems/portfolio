@@ -142,11 +142,47 @@ header {
   letter-spacing: 0.045em;
   text-transform: uppercase;
 }
+.display-title.domain-title::after {
+  content: none;
+}
+.domain-title {
+  white-space: nowrap;
+}
+.domain-title span {
+  color: var(--story-accent, var(--accent));
+}
+.read-status[data-domain] {
+  text-transform: none;
+}
+#projectTitle.domain-title {
+  font-size: min(7vw, 13vh);
+}
+@media (max-aspect-ratio: 1/1) {
+  #projectTitle.domain-title {
+    font-size: min(14.4vw, 8svh);
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  #projectTitle.domain-title {
+    font-size: min(6.7vw, 11vh);
+  }
+}
+.story h1.domain-title {
+  margin-bottom: 0.35em;
+}
+#content .story .project-lead {
+  max-width: 62ch;
+  font-size: clamp(1.09rem, 1.45vw, 1.65rem);
+  line-height: 1.44;
+  letter-spacing: -0.025em;
+  margin-bottom: clamp(1.75rem, 3vw, 3rem);
+  color: #d3d2ce;
+}
 .story video {
   display: block;
   width: 100%;
   aspect-ratio: 16/9;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: 6px;
   background: #1b1212;
 }

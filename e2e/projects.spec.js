@@ -27,7 +27,8 @@ test('each orbit leads to its own story, the bottom close restores its scene', a
     await expect(page.locator('#story')).toHaveAttribute('href', '/projects/' + id)
     const name = await page.locator('#projectTitle').textContent()
     await page.locator('#story').click()
-    await expect(page.locator('.story-label')).toContainText(name)
+    const label = id === 'ai-is-a-joke' ? '.story h1' : '.story-label'
+    await expect(page.locator(label)).toContainText(name)
     await expect(page.locator('.story-copy p').nth(1)).toBeVisible()
     await expect(page.locator('.story-copy a[target="_blank"]')).toHaveAttribute('href', /^https:/)
     await expect(page.locator('#next')).toHaveCount(0)
@@ -47,10 +48,16 @@ test('the new studio has a playable example, a Christmas maker and a current scr
   await expect(page.locator('.story')).toContainText('45 seconden')
   await expect(page.locator('.movie-link')).toHaveAttribute(
     'href',
-    'https://aiisajoke.com/christmas-movie'
+    'https://aiisajoke.com/christmas-movie?lang=nl'
   )
   await expect(page.locator('.studio img')).toHaveAttribute('src', '/static/images/aiisajoke.jpg')
-  await expect(page.locator('video[controls]')).toHaveAttribute('poster', /christmas.webp/)
+  const film = page.locator('video[controls]')
+  await expect(film).toHaveAttribute('poster', /christmas.webp/)
+  await expect(film).toHaveAttribute('src', '/static/media/nothing-special.mp4')
+  await expect(film).toHaveJSProperty('muted', false)
+  await expect(film.locator('track')).toHaveCount(2)
+  await expect(page.locator('.story > .project-lead')).toContainText('2022')
+  await expect(page.locator('.story-copy p').first()).toContainText('Mijn favoriet is de kerstfilm')
   await expect(page.locator('.story-copy a').first()).toHaveAttribute(
     'href',
     'https://aiisajoke.com/'
@@ -74,5 +81,5 @@ test('original experiments remain playable from the gallery', async ({ page }) =
   await banana.locator('summary').click()
   await expect(banana.locator('a[target="_blank"]')).toHaveAttribute('href', /codesandbox/)
   await banana.locator('a').first().click()
-  await expect(page.locator('#projectTitle')).toHaveText('AI Is a Joke')
+  await expect(page.locator('#projectTitle')).toHaveText('aiisajoke.com')
 })

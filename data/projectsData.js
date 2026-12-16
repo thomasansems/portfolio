@@ -9,7 +9,7 @@ const projectsData = {
       moreInfoText: 'See "Live chat" on BMW.co.uk',
     },
     {
-      title: 'AI Is a Joke',
+      title: 'aiisajoke.com',
       tags: ['AI', 'Video'],
       description: `We turned our first joke generator into a studio for images and video. You can even turn family photos and a shared memory into a narrated Christmas movie.`,
       imgSrc: '/static/images/aiisajoke.jpg',
@@ -67,7 +67,7 @@ const projectsData = {
       moreInfoText: 'Zie "Live chat" op BMW.nl',
     },
     {
-      title: 'AI Is a Joke',
+      title: 'aiisajoke.com',
       tags: ['AI', 'Video'],
       description: `Onze eerste grappengenerator groeide uit tot een studio voor beeld en video. Je kunt zelfs van familiefoto’s en een gedeelde herinnering een kerstfilm met muziek en een vertelstem maken.`,
       imgSrc: '/static/images/aiisajoke.jpg',

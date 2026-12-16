@@ -20,8 +20,8 @@ export default function Projects({ locale }) {
         title={title}
         description={
           nl
-            ? 'Van de livechat van BMW tot je eigen kerstfilm met AI Is a Joke. Bekijk het werk van Thomas Ansems en lees hoe de projecten tot stand kwamen.'
-            : 'From BMW live chat to a personalised film from AI Is a Joke. Explore Thomas Ansems’ projects, the ideas behind them and how they were built.'
+            ? 'Van de livechat van BMW tot je eigen kerstfilm met aiisajoke.com. Bekijk het werk van Thomas Ansems en lees hoe de projecten tot stand kwamen.'
+            : 'From BMW live chat to a personalised film from aiisajoke.com. Explore Thomas Ansems’ projects, the ideas behind them and how they were built.'
         }
       />
       <h1 className="display-title">{title}</h1>

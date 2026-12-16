@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
+import ProjectTitle from './ProjectTitle'
 import { work, projectsFor } from '@/data/orbit'
 
 const num = (i) => String(i).padStart(2, '0')
@@ -277,9 +278,7 @@ export default function LayoutWrapper({ children, projectId, availableLocales })
               </span>
               {current.type}
             </div>
-            <h2 id="projectTitle" className="display-title">
-              {current.title}
-            </h2>
+            <ProjectTitle project={current} scene />
             <p id="description">{current.intro}</p>
             <div className="project-actions">
               <Link href={'/projects/' + current.id} scroll={false}>
@@ -321,7 +320,7 @@ export default function LayoutWrapper({ children, projectId, availableLocales })
         </button>
         {open ? (
           <>
-            <div className="read-status">
+            <div className="read-status" data-domain={story?.movie ? true : undefined}>
               {article
                 ? t('Reading', 'Lezen')
                 : story?.title ||

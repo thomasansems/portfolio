@@ -22,7 +22,7 @@ export const work = [
   },
   {
     id: 'ai-is-a-joke',
-    title: 'AI Is a Joke',
+    title: 'aiisajoke.com',
     type: 'AI film & image studio',
     accent: '#ffcd37',
     gesture: 'slice',
@@ -30,17 +30,17 @@ export const work = [
     intro:
       'A family photo, an inside joke and a very short film. We built a studio where you can make images and videos, including your own Christmas movie.',
     headline: 'Your family in the credits',
+    lead: 'In 2022, my friends and I built a website that told jokes. Since then we’ve turned it into a studio where you can make images and videos from a few words or a template.',
     story: [
-      'In 2022, my friends and I built a site that told jokes. Today, AI Is a Joke lets you make images and videos from a short brief or a template. My favourite part is the Christmas movie.',
-      'Start with up to six people. Add their photos and the family story nobody ever lets you forget. We turn that into a cast poster and five scenes you can preview and edit before you order the film.',
-      'The finished animation runs for 45 seconds, with music and narration in one of 50 languages. You can make a vertical version to send to the family chat or a widescreen version to watch together.',
+      'My favourite part is the Christmas movie. In Nothing Special, a kid asks Grandma what she got up to over the weekend. “Oh, not much,” she says. The film tells a different story.',
+      'To make your own, start with an inside joke and photos of up to six people. We turn them into a poster and a storyboard. You can edit all five scenes before we make your 45-second film with music and narration in one of 50 languages.',
     ],
-    tools: 'AI Is a Joke · Christmas movie · 2026',
+    tools: 'Nothing Special · 00:45 · English audio',
     href: 'https://aiisajoke.com/',
     action: 'Open studio',
     movie: 'https://aiisajoke.com/christmas-movie',
     image: '/static/images/aiisajoke.jpg',
-    alt: 'AI Is a Joke studio with the Christmas movie preview and a brief for generating images and videos',
+    alt: 'aiisajoke.com studio with the Christmas movie preview and a brief for generating images and videos',
   },
   {
     id: 'centraal-beheer',
@@ -127,14 +127,15 @@ const dutch = {
     intro:
       'Een familiefoto, een grap die alleen jullie snappen en een korte film. In onze AI-studio maak je beelden en video’s, zelfs je eigen kerstfilm.',
     headline: 'Je familie op de aftiteling',
+    lead: 'In 2022 bouwden we een site die grappen vertelde. Inmiddels is het een studio waar je met een paar woorden of een sjabloon je eigen beelden en video’s maakt.',
     story: [
-      'In 2022 maakten we een site die grappen vertelde. Inmiddels maak je met AI Is a Joke afbeeldingen en video’s op basis van een korte beschrijving of een sjabloon. Mijn favoriet is de kerstfilm.',
-      'Kies maximaal zes mensen, voeg hun foto’s toe en vertel dat ene familieverhaal dat je nog ieder jaar te horen krijgt. Daar maken we een filmposter en een storyboard van. Je kunt alle vijf de scènes bekijken en aanpassen voordat je de film bestelt.',
-      'Het resultaat is een animatiefilm van 45 seconden met muziek en een vertelstem in een van de vijftig talen. Kies staand beeld voor de familieapp of breedbeeld voor een première op de bank.',
+      'Mijn favoriet is de kerstfilm. In Nothing Special vraagt een kind aan oma wat ze dit weekend heeft gedaan. ‘Niks bijzonders, hoor.’ De film laat zien wat ze voor zich houdt.',
+      'Voor je eigen film begin je met een familiegrap en foto’s van maximaal zes mensen. Wij maken er een poster en een storyboard van. Je kunt alle vijf de scènes aanpassen voordat we je film van 45 seconden maken, met muziek en een vertelstem in een van de vijftig talen.',
     ],
-    tools: 'AI Is a Joke · Kerstfilm · 2026',
+    tools: 'Nothing Special · 00:45 · Engels gesproken',
+    movie: 'https://aiisajoke.com/christmas-movie?lang=nl',
     action: 'Open de studio',
-    alt: 'De vernieuwde AI Is a Joke-studio met de kerstfilm en het invoerveld voor beeld en video',
+    alt: 'De vernieuwde aiisajoke.com-studio met de kerstfilm en het invoerveld voor beeld en video',
   },
   'centraal-beheer': {
     type: 'Interactieve ervaring',
