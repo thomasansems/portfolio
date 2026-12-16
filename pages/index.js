@@ -4,7 +4,7 @@ import Tag from '@/components/Tag'
 import siteMetadata from '@/data/siteMetadata'
 import { getAllFilesFrontMatter } from '@/lib/mdx'
 import formatDate from '@/lib/utils/formatDate'
-import meJpg from '@/data/me.jpg'
+import meJpg from '@/data/me.jpeg'
 import logoCentraalBeheer from '@/data/logos/centraalbeheer.png'
 import logoPreZero from '@/data/logos/pre-zero.png'
 import logoVivafloors from '@/data/logos/vivafloors.png'
@@ -76,8 +76,8 @@ export default function Home({ posts, locale, availableLocales }) {
                 src={meJpg}
                 alt="Thomas Ansems"
                 className="rounded-full"
-                width={180}
-                height={180}
+                width={140}
+                height={140}
               />
             </div>
             <div className="md:ml-5">
@@ -91,41 +91,7 @@ export default function Home({ posts, locale, availableLocales }) {
           </div>
         </div>
 
-        <ContentItem title1={t('index:do.title0')} title2={t('index:do.title1')}>
-          <div className="mt-20 max-w-lg sm:mx-auto md:max-w-none">
-            <div className="grid grid-cols-1 gap-y-16 md:grid-cols-2 md:gap-x-12 md:gap-y-16">
-              {Array.apply(null, Array(5)).map((item, key) => (
-                <div
-                  key={key}
-                  className="relative flex flex-col items-center justify-center gap-6 sm:flex-row sm:items-start sm:justify-start md:flex-col lg:flex-row"
-                >
-                  <div className="text-center sm:min-w-0 sm:flex-1 sm:text-left">
-                    <p className="text-2xl font-semibold leading-8">
-                      {t(`index:do.content.${key}.title`)}
-                    </p>
-                    <p className="mt-2 text-base leading-7 text-gray-800 dark:text-gray-100">
-                      {t(`index:do.content.${key}.content`)}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </ContentItem>
-
-        <ContentItem title1={t('index:clients.title0')} title2={t('index:clients.title1')}>
-          <div className="flex justify-center">
-            <div className="grid max-w-3xl grid-cols-2 gap-4 pt-12 md:grid-cols-3">
-              {LOGOS.map((item, key) => (
-                <div key={key}>
-                  <Image src={item.logo} alt={item.title} width={678 / 2} height={322 / 2} />
-                </div>
-              ))}
-            </div>
-          </div>
-        </ContentItem>
-
-        <ContentItem title2="Blog">
+        <ContentItem>
           <ul className="">
             {!posts.length && 'No posts found.'}
             {posts.slice(0, MAX_DISPLAY).map((frontMatter) => {
@@ -172,6 +138,18 @@ export default function Home({ posts, locale, availableLocales }) {
               )
             })}
           </ul>
+        </ContentItem>
+
+        <ContentItem>
+          <div className="flex justify-center">
+            <div className="grid max-w-3xl grid-cols-2 gap-4 pt-12 md:grid-cols-4">
+              {LOGOS.map((item, key) => (
+                <div key={key}>
+                  <Image src={item.logo} alt={item.title} width={678 / 3} height={322 / 3} />
+                </div>
+              ))}
+            </div>
+          </div>
         </ContentItem>
       </div>
       {posts.length > MAX_DISPLAY && (
