@@ -99,3 +99,19 @@ test('archived links resolve to the local overview in the requested language', a
     }
   }
 })
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 375, height: 720 } })
+  test('the mobile navigation and articles remain usable without the scene engine', async ({
+    page,
+  }) => {
+    await page.goto('/nl')
+    await expect(page.locator('#menu')).toBeHidden()
+    await expect(page.locator('nav')).toBeVisible()
+    await page.locator('nav a[href="/nl/blog"]').click()
+    await expect(page.locator('.entry')).toHaveCount(5)
+    await page.locator('.entry').first().click()
+    await expect(page.locator('.prose')).toBeVisible()
+    await expect(page.locator('h1')).toContainText('n8n')
+  })
+})

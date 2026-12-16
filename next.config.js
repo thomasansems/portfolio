@@ -6,7 +6,9 @@ const { locales, defaultLocale } = require('./i18n.json')
 
 const ContentSecurityPolicy = `
   default-src 'self';
-  script-src 'self' 'unsafe-eval' 'unsafe-inline' giscus.app;
+  script-src 'self' 'unsafe-eval' 'unsafe-inline' giscus.app ${
+    process.env.VERCEL_ENV === 'production' ? 'https://umami-one-gray.vercel.app' : ''
+  };
   style-src 'self' 'unsafe-inline';
   img-src * blob: data:;
   media-src 'self';
@@ -82,7 +84,8 @@ module.exports = withBundleAnalyzer({
   async headers() {
     return [
       {
-        source: '/(.*)',
+        source: '/:path*',
+        locale: false,
         headers: securityHeaders,
       },
     ]
